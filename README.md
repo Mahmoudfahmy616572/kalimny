@@ -373,8 +373,8 @@ Everything above is what is actually built. This is what is not — so nobody ha
 
 - **The product is the web app.** `apps/mobile` is still the untouched Flutter starter (counter app). It is reserved as the future native client, not a shipped app.
 - **Billing is manual.** Subscription grants happen server-side (`grant_subscription` is revoked from `authenticated`); the Paymob checkout is not wired yet.
-- **No automated tests on the web app.** The domain helpers are pure functions and were exercised manually; the only test file in the repo belongs to the Flutter template.
-- **Exam-gated advancement exists for English only.** The `fr` / `es` / `de` exam banks are empty, so those languages advance on lesson minutes alone.
+- **Automated checks are wired up.** `check:exam-content` and `check:syllabus` guard the static exam banks and the syllabus content; the web app now carries a unit test suite (auth-safe redirect helpers, 6 passing tests) and a CI workflow runs the content checks, lint, typecheck and tests on every push and pull request.
+- **Exam-gated advancement is language-complete.** All four language exam banks (`en` / `fr` / `es` / `de`) are generated from syllabus content (244 units across A1→C2) and gate session readiness; each exam draws from a 35-question bank with a 10-question per-attempt length (vocab/grammar/speaking/listening distribution).
 - **Placement is partially session-only.** Level and language persist through `save_home_preferences`; the extra `placement_*` diagnostics are displayed but not written, because the tables expose select-own policies only.
 - **One declared-but-unused event.** The `correction` event is typed and rendered in the transcript, but the provider does not emit it yet.
 
