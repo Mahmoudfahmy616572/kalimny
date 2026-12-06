@@ -32,6 +32,10 @@ const check = (condition, message) => {
 const norm = (s) => String(s ?? "").trim().toLowerCase().replace(/\s+/g, " ");
 const wordCount = (s) => String(s ?? "").trim().split(/\s+/).filter(Boolean).length;
 
+// حشو قديم كان بيتولّد في البنوك (خيارات وهمية / سؤال Choose ____).
+// بنمنعه هنا عشان ما يرجعش لأي وحدة تانية.
+const PLACEHOLDER_OPTIONS = new Set(["___", "opt1", "opt2"]);
+
 const outDir = mkdtempSync(path.join(tmpdir(), "kalimny-exam-content-"));
 try {
   execFileSync(
@@ -103,6 +107,7 @@ try {
         check(!prompts.has(norm(q.prompt)), `${tag}: duplicate prompt`);
         prompts.add(norm(q.prompt));
         check(q.prompt && String(q.prompt).trim().length > 0, `${tag}: empty prompt`);
+        check(!/choose\s+____/i.test(String(q.prompt)), `${tag}: placeholder prompt "Choose ____"`);
         check(q.answer && String(q.answer).trim().length > 0, `${tag}: empty answer`);
 
         if (q.kind === "speaking") {
@@ -115,6 +120,9 @@ try {
             const opts = q.options.map(norm);
             check(new Set(opts).size === 4, `${tag}: options must be distinct`);
             check(opts.includes(norm(q.answer)), `${tag}: answer must be one of the options exactly`);
+            for (const o of opts) {
+              check(!PLACEHOLDER_OPTIONS.has(o), `${tag}: placeholder option "${o}"`);
+            }
           }
         }
 

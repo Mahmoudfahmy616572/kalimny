@@ -44,7 +44,7 @@ export const EXAM_CONTENT_ES: Record<string, ExamContentItem[]> = {
     { "id":"es-a1-u01-s07","kind":"speaking","difficulty":1,"prompt":"تكلم عن: يسكن","answer":"Hablo de vivir en esta lección.","covers":[] },
     { "id":"es-a1-u01-s08","kind":"speaking","difficulty":2,"prompt":"تكلم عن: يجي/يأتي","answer":"Hablo de venir en esta lección.","covers":[] },
     // ---------- سمع (3) ----------
-    { "id":"es-a1-u01-l01","kind":"listening","difficulty":1,"prompt":"اسمع الجملة واختار المعنى الصح:","options":["أهلاً! اسمي أحمد.","___","opt1","opt2"],"answer":"أهلاً! اسمي أحمد.","text":"¡Hola! Me llamo Ahmed.","covers":["¡Hola! Me llamo Ahmed."] },
+    { "id":"es-a1-u01-l01","kind":"listening","difficulty":1,"prompt":"اسمع الجملة واختار المعنى الصح:","options":["أهلاً! اسمي أحمد.","اسمك إيه؟ (غير رسمية)","أنا من مصر.","تشرّفت."],"answer":"أهلاً! اسمي أحمد.","text":"¡Hola! Me llamo Ahmed.","covers":["¡Hola! Me llamo Ahmed."] },
     { "id":"es-a1-u01-l02","kind":"listening","difficulty":2,"prompt":"اسمع الجملة واختار المعنى الصح: (2)","options":["معنى الجملة 1","خيار 2","خيار 3","خيار 4"],"answer":"معنى الجملة 1","text":"Esta es una frase de práctica.","covers":[] },
     { "id":"es-a1-u01-l03","kind":"listening","difficulty":3,"prompt":"اسمع الجملة واختار المعنى الصح: (3)","options":["معنى الجملة 2","خيار 3","خيار 4","خيار 5"],"answer":"معنى الجملة 2","text":"Esta es una frase de práctica.","covers":[] },
   ],
@@ -85,8 +85,8 @@ export const EXAM_CONTENT_ES: Record<string, ExamContentItem[]> = {
     { "id":"es-a1-u02-s07","kind":"speaking","difficulty":1,"prompt":"تكلم عن: الاثنين","answer":"Hablo de lunes en esta lección.","covers":[] },
     { "id":"es-a1-u02-s08","kind":"speaking","difficulty":2,"prompt":"تكلم عن: الأحد","answer":"Hablo de domingo en esta lección.","covers":[] },
     // ---------- سمع (3) ----------
-    { "id":"es-a1-u02-l01","kind":"listening","difficulty":1,"prompt":"اسمع الجملة واختار المعنى الصح:","options":["الساعة تمانية ونص.","عيد ميلادي يوم الجمعة.","___","opt1"],"answer":"الساعة تمانية ونص.","text":"Son las ocho y media.","covers":["Son las ocho y media."] },
-    { "id":"es-a1-u02-l02","kind":"listening","difficulty":2,"prompt":"اسمع الجملة واختار المعنى الصح: (2)","options":["عيد ميلادي يوم الجمعة.","الساعة تمانية ونص.","___","opt1"],"answer":"عيد ميلادي يوم الجمعة.","text":"Mi cumpleaños es el viernes.","covers":["Mi cumpleaños es el viernes."] },
+    { "id":"es-a1-u02-l01","kind":"listening","difficulty":1,"prompt":"اسمع الجملة واختار المعنى الصح:","options":["الساعة تمانية ونص.","عيد ميلادي يوم الجمعة.","الساعة كام؟","الساعة تلاتة."],"answer":"الساعة تمانية ونص.","text":"Son las ocho y media.","covers":["Son las ocho y media."] },
+    { "id":"es-a1-u02-l02","kind":"listening","difficulty":2,"prompt":"اسمع الجملة واختار المعنى الصح: (2)","options":["عيد ميلادي يوم الجمعة.","الساعة تمانية ونص.","الساعة كام؟","الساعة تلاتة."],"answer":"عيد ميلادي يوم الجمعة.","text":"Mi cumpleaños es el viernes.","covers":["Mi cumpleaños es el viernes."] },
     { "id":"es-a1-u02-l03","kind":"listening","difficulty":3,"prompt":"اسمع الجملة واختار المعنى الصح: (3)","options":["معنى الجملة 1","خيار 2","خيار 3","خيار 4"],"answer":"معنى الجملة 1","text":"Esta es una frase de práctica.","covers":[] },
   ],
   "es-a1-u03": [
@@ -126,9 +126,9 @@ export const EXAM_CONTENT_ES: Record<string, ExamContentItem[]> = {
     { "id":"es-a1-u03-s07","kind":"speaking","difficulty":1,"prompt":"تكلم عن: أخ","answer":"Hablo de el hermano en esta lección.","covers":[] },
     { "id":"es-a1-u03-s08","kind":"speaking","difficulty":2,"prompt":"تكلم عن: ابن","answer":"Hablo de el hijo en esta lección.","covers":[] },
     // ---------- سمع (3) ----------
-    { "id":"es-a1-u03-l01","kind":"listening","difficulty":1,"prompt":"اسمع الجملة واختار المعنى الصح:","options":["دي أختي.","هي طويلة ومضحكة.","ده أعز أصحابي.","___"],"answer":"دي أختي.","text":"Esta es mi hermana.","covers":["Esta es mi hermana."] },
-    { "id":"es-a1-u03-l02","kind":"listening","difficulty":2,"prompt":"اسمع الجملة واختار المعنى الصح: (2)","options":["هي طويلة ومضحكة.","دي أختي.","ده أعز أصحابي.","___"],"answer":"هي طويلة ومضحكة.","text":"Ella es alta y graciosa.","covers":["Ella es alta y graciosa."] },
-    { "id":"es-a1-u03-l03","kind":"listening","difficulty":3,"prompt":"اسمع الجملة واختار المعنى الصح: (3)","options":["ده أعز أصحابي.","دي أختي.","هي طويلة ومضحكة.","___"],"answer":"ده أعز أصحابي.","text":"Es mi mejor amigo.","covers":["Es mi mejor amigo."] },
+    { "id":"es-a1-u03-l01","kind":"listening","difficulty":1,"prompt":"اسمع الجملة واختار المعنى الصح:","options":["دي أختي.","هي طويلة ومضحكة.","ده أعز أصحابي.","عندي أخين."],"answer":"دي أختي.","text":"Esta es mi hermana.","covers":["Esta es mi hermana."] },
+    { "id":"es-a1-u03-l02","kind":"listening","difficulty":2,"prompt":"اسمع الجملة واختار المعنى الصح: (2)","options":["هي طويلة ومضحكة.","دي أختي.","ده أعز أصحابي.","عندي أخين."],"answer":"هي طويلة ومضحكة.","text":"Ella es alta y graciosa.","covers":["Ella es alta y graciosa."] },
+    { "id":"es-a1-u03-l03","kind":"listening","difficulty":3,"prompt":"اسمع الجملة واختار المعنى الصح: (3)","options":["ده أعز أصحابي.","دي أختي.","هي طويلة ومضحكة.","عندي أخين."],"answer":"ده أعز أصحابي.","text":"Es mi mejor amigo.","covers":["Es mi mejor amigo."] },
   ],
   "es-a1-u04": [
     // ---------- مفردات (14) ----------
@@ -167,9 +167,9 @@ export const EXAM_CONTENT_ES: Record<string, ExamContentItem[]> = {
     { "id":"es-a1-u04-s07","kind":"speaking","difficulty":1,"prompt":"تكلم عن: تفاحة","answer":"Hablo de la manzana en esta lección.","covers":[] },
     { "id":"es-a1-u04-s08","kind":"speaking","difficulty":2,"prompt":"تكلم عن: قهوة","answer":"Hablo de el café en esta lección.","covers":[] },
     // ---------- سمع (3) ----------
-    { "id":"es-a1-u04-l01","kind":"listening","difficulty":1,"prompt":"اسمع الجملة واختار المعنى الصح:","options":["أريد قهوة من فضلك.","بحب الجبنة أوي.","العشا جاهز!","___"],"answer":"أريد قهوة من فضلك.","text":"Quiero un café, por favor.","covers":["Quiero un café, por favor."] },
-    { "id":"es-a1-u04-l02","kind":"listening","difficulty":2,"prompt":"اسمع الجملة واختار المعنى الصح: (2)","options":["بحب الجبنة أوي.","أريد قهوة من فضلك.","العشا جاهز!","___"],"answer":"بحب الجبنة أوي.","text":"Me gusta mucho el queso.","covers":["Me gusta mucho el queso."] },
-    { "id":"es-a1-u04-l03","kind":"listening","difficulty":3,"prompt":"اسمع الجملة واختار المعنى الصح: (3)","options":["العشا جاهز!","أريد قهوة من فضلك.","بحب الجبنة أوي.","___"],"answer":"العشا جاهز!","text":"¡La cena está lista!","covers":["¡La cena está lista!"] },
+    { "id":"es-a1-u04-l01","kind":"listening","difficulty":1,"prompt":"اسمع الجملة واختار المعنى الصح:","options":["أريد قهوة من فضلك.","بحب الجبنة أوي.","العشا جاهز!","بتاكل إيه؟"],"answer":"أريد قهوة من فضلك.","text":"Quiero un café, por favor.","covers":["Quiero un café, por favor."] },
+    { "id":"es-a1-u04-l02","kind":"listening","difficulty":2,"prompt":"اسمع الجملة واختار المعنى الصح: (2)","options":["بحب الجبنة أوي.","أريد قهوة من فضلك.","العشا جاهز!","بتاكل إيه؟"],"answer":"بحب الجبنة أوي.","text":"Me gusta mucho el queso.","covers":["Me gusta mucho el queso."] },
+    { "id":"es-a1-u04-l03","kind":"listening","difficulty":3,"prompt":"اسمع الجملة واختار المعنى الصح: (3)","options":["العشا جاهز!","أريد قهوة من فضلك.","بحب الجبنة أوي.","بتاكل إيه؟"],"answer":"العشا جاهز!","text":"¡La cena está lista!","covers":["¡La cena está lista!"] },
   ],
   "es-a1-u05": [
     // ---------- مفردات (14) ----------
@@ -290,9 +290,9 @@ export const EXAM_CONTENT_ES: Record<string, ExamContentItem[]> = {
     { "id":"es-a1-u07-s07","kind":"speaking","difficulty":1,"prompt":"تكلم عن: فين","answer":"Hablo de dónde en esta lección.","covers":[] },
     { "id":"es-a1-u07-s08","kind":"speaking","difficulty":2,"prompt":"تكلم عن: كلمة","answer":"Hablo de la palabra en esta lección.","covers":[] },
     // ---------- سمع (3) ----------
-    { "id":"es-a1-u07-l01","kind":"listening","difficulty":1,"prompt":"اسمع الجملة واختار المعنى الصح:","options":["إزاي أقول «bread» بالإسبانية؟","ممكن تكرر من فضلك؟","اتكلم ببطء أكتر من فضلك.","___"],"answer":"إزاي أقول «bread» بالإسبانية؟","text":"¿Cómo se dice «bread» en español?","covers":["¿Cómo se dice «bread» en español?"] },
-    { "id":"es-a1-u07-l02","kind":"listening","difficulty":2,"prompt":"اسمع الجملة واختار المعنى الصح: (2)","options":["ممكن تكرر من فضلك؟","إزاي أقول «bread» بالإسبانية؟","اتكلم ببطء أكتر من فضلك.","___"],"answer":"ممكن تكرر من فضلك؟","text":"¿Puede repetir, por favor?","covers":["¿Puede repetir, por favor?"] },
-    { "id":"es-a1-u07-l03","kind":"listening","difficulty":3,"prompt":"اسمع الجملة واختار المعنى الصح: (3)","options":["اتكلم ببطء أكتر من فضلك.","إزاي أقول «bread» بالإسبانية؟","ممكن تكرر من فضلك؟","___"],"answer":"اتكلم ببطء أكتر من فضلك.","text":"Hable más despacio, por favor.","covers":["Hable más despacio, por favor."] },
+    { "id":"es-a1-u07-l01","kind":"listening","difficulty":1,"prompt":"اسمع الجملة واختار المعنى الصح:","options":["إزاي أقول «bread» بالإسبانية؟","ممكن تكرر من فضلك؟","اتكلم ببطء أكتر من فضلك.","ده معناه إيه؟"],"answer":"إزاي أقول «bread» بالإسبانية؟","text":"¿Cómo se dice «bread» en español?","covers":["¿Cómo se dice «bread» en español?"] },
+    { "id":"es-a1-u07-l02","kind":"listening","difficulty":2,"prompt":"اسمع الجملة واختار المعنى الصح: (2)","options":["ممكن تكرر من فضلك؟","إزاي أقول «bread» بالإسبانية؟","اتكلم ببطء أكتر من فضلك.","ده معناه إيه؟"],"answer":"ممكن تكرر من فضلك؟","text":"¿Puede repetir, por favor?","covers":["¿Puede repetir, por favor?"] },
+    { "id":"es-a1-u07-l03","kind":"listening","difficulty":3,"prompt":"اسمع الجملة واختار المعنى الصح: (3)","options":["اتكلم ببطء أكتر من فضلك.","إزاي أقول «bread» بالإسبانية؟","ممكن تكرر من فضلك؟","ده معناه إيه؟"],"answer":"اتكلم ببطء أكتر من فضلك.","text":"Hable más despacio, por favor.","covers":["Hable más despacio, por favor."] },
   ],
   "es-a1-u08": [
     // ---------- مفردات (14) ----------
@@ -372,8 +372,8 @@ export const EXAM_CONTENT_ES: Record<string, ExamContentItem[]> = {
     { "id":"es-a1-u09-s07","kind":"speaking","difficulty":1,"prompt":"تكلم عن: مقاس","answer":"Hablo de la talla en esta lección.","covers":[] },
     { "id":"es-a1-u09-s08","kind":"speaking","difficulty":2,"prompt":"تكلم عن: لون","answer":"Hablo de el color en esta lección.","covers":[] },
     // ---------- سمع (3) ----------
-    { "id":"es-a1-u09-l01","kind":"listening","difficulty":1,"prompt":"اسمع الجملة واختار المعنى الصح:","options":["حابب أجرب القميص ده.","غالي أوي، شكراً.","___","opt1"],"answer":"حابب أجرب القميص ده.","text":"Quiero probarme esta camisa.","covers":["Quiero probarme esta camisa."] },
-    { "id":"es-a1-u09-l02","kind":"listening","difficulty":2,"prompt":"اسمع الجملة واختار المعنى الصح: (2)","options":["غالي أوي، شكراً.","حابب أجرب القميص ده.","___","opt1"],"answer":"غالي أوي، شكراً.","text":"Es muy caro, gracias.","covers":["Es muy caro, gracias."] },
+    { "id":"es-a1-u09-l01","kind":"listening","difficulty":1,"prompt":"اسمع الجملة واختار المعنى الصح:","options":["حابب أجرب القميص ده.","غالي أوي، شكراً.","بكام ده؟","عشرة يورو."],"answer":"حابب أجرب القميص ده.","text":"Quiero probarme esta camisa.","covers":["Quiero probarme esta camisa."] },
+    { "id":"es-a1-u09-l02","kind":"listening","difficulty":2,"prompt":"اسمع الجملة واختار المعنى الصح: (2)","options":["غالي أوي، شكراً.","حابب أجرب القميص ده.","بكام ده؟","عشرة يورو."],"answer":"غالي أوي، شكراً.","text":"Es muy caro, gracias.","covers":["Es muy caro, gracias."] },
     { "id":"es-a1-u09-l03","kind":"listening","difficulty":3,"prompt":"اسمع الجملة واختار المعنى الصح: (3)","options":["معنى الجملة 1","خيار 2","خيار 3","خيار 4"],"answer":"معنى الجملة 1","text":"Esta es una frase de práctica.","covers":[] },
   ],
   "es-a1-u10": [
@@ -577,9 +577,9 @@ export const EXAM_CONTENT_ES: Record<string, ExamContentItem[]> = {
     { "id":"es-a2-u02-s07","kind":"speaking","difficulty":1,"prompt":"تكلم عن: يبدأ","answer":"Hablo de empezar en esta lección.","covers":[] },
     { "id":"es-a2-u02-s08","kind":"speaking","difficulty":2,"prompt":"تكلم عن: يخلّص","answer":"Hablo de terminar en esta lección.","covers":[] },
     // ---------- سمع (3) ----------
-    { "id":"es-a2-u02-l01","kind":"listening","difficulty":1,"prompt":"اسمع الجملة واختار المعنى الصح:","options":["امس شفت فرنسي جامد.","الفيلم بدأ الساعة تسع.","مش فاكر النهاية.","___"],"answer":"امس شفت فرنسي جامد.","text":"Ayer vi una película francesa increíble.","covers":["Ayer vi una película francesa increíble."] },
-    { "id":"es-a2-u02-l02","kind":"listening","difficulty":2,"prompt":"اسمع الجملة واختار المعنى الصح: (2)","options":["الفيلم بدأ الساعة تسع.","امس شفت فرنسي جامد.","مش فاكر النهاية.","___"],"answer":"الفيلم بدأ الساعة تسع.","text":"La película empezó a las nueve.","covers":["La película empezó a las nueve."] },
-    { "id":"es-a2-u02-l03","kind":"listening","difficulty":3,"prompt":"اسمع الجملة واختار المعنى الصح: (3)","options":["مش فاكر النهاية.","امس شفت فرنسي جامد.","الفيلم بدأ الساعة تسع.","___"],"answer":"مش فاكر النهاية.","text":"No recuerdo el final.","covers":["No recuerdo el final."] },
+    { "id":"es-a2-u02-l01","kind":"listening","difficulty":1,"prompt":"اسمع الجملة واختار المعنى الصح:","options":["امس شفت فرنسي جامد.","الفيلم بدأ الساعة تسع.","مش فاكر النهاية.","خلّصت الكتاب؟"],"answer":"امس شفت فرنسي جامد.","text":"Ayer vi una película francesa increíble.","covers":["Ayer vi una película francesa increíble."] },
+    { "id":"es-a2-u02-l02","kind":"listening","difficulty":2,"prompt":"اسمع الجملة واختار المعنى الصح: (2)","options":["الفيلم بدأ الساعة تسع.","امس شفت فرنسي جامد.","مش فاكر النهاية.","خلّصت الكتاب؟"],"answer":"الفيلم بدأ الساعة تسع.","text":"La película empezó a las nueve.","covers":["La película empezó a las nueve."] },
+    { "id":"es-a2-u02-l03","kind":"listening","difficulty":3,"prompt":"اسمع الجملة واختار المعنى الصح: (3)","options":["مش فاكر النهاية.","امس شفت فرنسي جامد.","الفيلم بدأ الساعة تسع.","خلّصت الكتاب؟"],"answer":"مش فاكر النهاية.","text":"No recuerdo el final.","covers":["No recuerdo el final."] },
   ],
   "es-a2-u03": [
     // ---------- مفردات (14) ----------
@@ -741,9 +741,9 @@ export const EXAM_CONTENT_ES: Record<string, ExamContentItem[]> = {
     { "id":"es-a2-u06-s07","kind":"speaking","difficulty":1,"prompt":"تكلم عن: يغلي","answer":"Hablo de hervir en esta lección.","covers":[] },
     { "id":"es-a2-u06-s08","kind":"speaking","difficulty":2,"prompt":"تكلم عن: مقرمش","answer":"Hablo de crujiente en esta lección.","covers":[] },
     // ---------- سمع (3) ----------
-    { "id":"es-a2-u06-l01","kind":"listening","difficulty":1,"prompt":"اسمع الجملة واختار المعنى الصح:","options":["بآكلش لحمة، أنا نباتي.","بيتآكل سمك كتير في الشمال.","الشوربة مالحة قوي.","___"],"answer":"بآكلش لحمة، أنا نباتي.","text":"No como carne, soy vegetariano.","covers":["No como carne, soy vegetariano."] },
-    { "id":"es-a2-u06-l02","kind":"listening","difficulty":2,"prompt":"اسمع الجملة واختار المعنى الصح: (2)","options":["بيتآكل سمك كتير في الشمال.","بآكلش لحمة، أنا نباتي.","الشوربة مالحة قوي.","___"],"answer":"بيتآكل سمك كتير في الشمال.","text":"Se come mucho pescado en el norte.","covers":["Se come mucho pescado en el norte."] },
-    { "id":"es-a2-u06-l03","kind":"listening","difficulty":3,"prompt":"اسمع الجملة واختار المعنى الصح: (3)","options":["الشوربة مالحة قوي.","بآكلش لحمة، أنا نباتي.","بيتآكل سمك كتير في الشمال.","___"],"answer":"الشوربة مالحة قوي.","text":"La sopa está muy salada.","covers":["La sopa está muy salada."] },
+    { "id":"es-a2-u06-l01","kind":"listening","difficulty":1,"prompt":"اسمع الجملة واختار المعنى الصح:","options":["بآكلش لحمة، أنا نباتي.","بيتآكل سمك كتير في الشمال.","الشوربة مالحة قوي.","بتجرب الحاجات الحارة؟"],"answer":"بآكلش لحمة، أنا نباتي.","text":"No como carne, soy vegetariano.","covers":["No como carne, soy vegetariano."] },
+    { "id":"es-a2-u06-l02","kind":"listening","difficulty":2,"prompt":"اسمع الجملة واختار المعنى الصح: (2)","options":["بيتآكل سمك كتير في الشمال.","بآكلش لحمة، أنا نباتي.","الشوربة مالحة قوي.","بتجرب الحاجات الحارة؟"],"answer":"بيتآكل سمك كتير في الشمال.","text":"Se come mucho pescado en el norte.","covers":["Se come mucho pescado en el norte."] },
+    { "id":"es-a2-u06-l03","kind":"listening","difficulty":3,"prompt":"اسمع الجملة واختار المعنى الصح: (3)","options":["الشوربة مالحة قوي.","بآكلش لحمة، أنا نباتي.","بيتآكل سمك كتير في الشمال.","بتجرب الحاجات الحارة؟"],"answer":"الشوربة مالحة قوي.","text":"La sopa está muy salada.","covers":["La sopa está muy salada."] },
   ],
   "es-a2-u07": [
     // ---------- مفردات (14) ----------
@@ -823,9 +823,9 @@ export const EXAM_CONTENT_ES: Record<string, ExamContentItem[]> = {
     { "id":"es-a2-u08-s07","kind":"speaking","difficulty":1,"prompt":"تكلم عن: الحرارة","answer":"Hablo de la fiebre en esta lección.","covers":[] },
     { "id":"es-a2-u08-s08","kind":"speaking","difficulty":2,"prompt":"تكلم عن: الصيدلية","answer":"Hablo de la farmacia en esta lección.","covers":[] },
     // ---------- سمع (3) ----------
-    { "id":"es-a2-u08-l01","kind":"listening","difficulty":1,"prompt":"اسمع الجملة واختار المعنى الصح:","options":["راجعني من الامس.","خد الحبوب دي بعد الأكل.","احنا كويسين، الحمد لله.","___"],"answer":"راجعني من الامس.","text":"Me duele la cabeza desde ayer.","covers":["Me duele la cabeza desde ayer."] },
-    { "id":"es-a2-u08-l02","kind":"listening","difficulty":2,"prompt":"اسمع الجملة واختار المعنى الصح: (2)","options":["خد الحبوب دي بعد الأكل.","راجعني من الامس.","احنا كويسين، الحمد لله.","___"],"answer":"خد الحبوب دي بعد الأكل.","text":"Tómate esta pastilla después de comer.","covers":["Tómate esta pastilla después de comer."] },
-    { "id":"es-a2-u08-l03","kind":"listening","difficulty":3,"prompt":"اسمع الجملة واختار المعنى الصح: (3)","options":["احنا كويسين، الحمد لله.","راجعني من الامس.","خد الحبوب دي بعد الأكل.","___"],"answer":"احنا كويسين، الحمد لله.","text":"Estamos muy bien, gracias.","covers":["Estamos muy bien, gracias."] },
+    { "id":"es-a2-u08-l01","kind":"listening","difficulty":1,"prompt":"اسمع الجملة واختار المعنى الصح:","options":["راجعني من الامس.","خد الحبوب دي بعد الأكل.","احنا كويسين، الحمد لله.","لازم تستريح أكتر."],"answer":"راجعني من الامس.","text":"Me duele la cabeza desde ayer.","covers":["Me duele la cabeza desde ayer."] },
+    { "id":"es-a2-u08-l02","kind":"listening","difficulty":2,"prompt":"اسمع الجملة واختار المعنى الصح: (2)","options":["خد الحبوب دي بعد الأكل.","راجعني من الامس.","احنا كويسين، الحمد لله.","لازم تستريح أكتر."],"answer":"خد الحبوب دي بعد الأكل.","text":"Tómate esta pastilla después de comer.","covers":["Tómate esta pastilla después de comer."] },
+    { "id":"es-a2-u08-l03","kind":"listening","difficulty":3,"prompt":"اسمع الجملة واختار المعنى الصح: (3)","options":["احنا كويسين، الحمد لله.","راجعني من الامس.","خد الحبوب دي بعد الأكل.","لازم تستريح أكتر."],"answer":"احنا كويسين، الحمد لله.","text":"Estamos muy bien, gracias.","covers":["Estamos muy bien, gracias."] },
   ],
   "es-a2-u09": [
     // ---------- مفردات (14) ----------
@@ -1848,9 +1848,9 @@ export const EXAM_CONTENT_ES: Record<string, ExamContentItem[]> = {
     { "id":"es-b2-u09-s07","kind":"speaking","difficulty":1,"prompt":"تكلم عن: يحدث","answer":"Hablo de suceder en esta lección.","covers":[] },
     { "id":"es-b2-u09-s08","kind":"speaking","difficulty":2,"prompt":"تكلم عن: الذكرى","answer":"Hablo de el recuerdo en esta lección.","covers":[] },
     // ---------- سمع (3) ----------
-    { "id":"es-b2-u09-l01","kind":"listening","difficulty":1,"prompt":"اسمع الجملة واختار المعنى الصح:","options":["لو كنت عارف، كنت حكيتهالك.","في الليلة دي حصل حاجة غريبة.","في الوقت ده، حدش عرف.","___"],"answer":"لو كنت عارف، كنت حكيتهالك.","text":"Si yo lo supiera, te lo contaría.","covers":["Si yo lo supiera, te lo contaría."] },
-    { "id":"es-b2-u09-l02","kind":"listening","difficulty":2,"prompt":"اسمع الجملة واختار المعنى الصح: (2)","options":["في الليلة دي حصل حاجة غريبة.","لو كنت عارف، كنت حكيتهالك.","في الوقت ده، حدش عرف.","___"],"answer":"في الليلة دي حصل حاجة غريبة.","text":"Aquella noche pasó algo extraño.","covers":["Aquella noche pasó algo extraño."] },
-    { "id":"es-b2-u09-l03","kind":"listening","difficulty":3,"prompt":"اسمع الجملة واختار المعنى الصح: (3)","options":["في الوقت ده، حدش عرف.","لو كنت عارف، كنت حكيتهالك.","في الليلة دي حصل حاجة غريبة.","___"],"answer":"في الوقت ده، حدش عرف.","text":"Mientras tanto, nadie se enteró.","covers":["Mientras tanto, nadie se enteró."] },
+    { "id":"es-b2-u09-l01","kind":"listening","difficulty":1,"prompt":"اسمع الجملة واختار المعنى الصح:","options":["لو كنت عارف، كنت حكيتهالك.","في الليلة دي حصل حاجة غريبة.","في الوقت ده، حدش عرف.","متضايق، قرر يمشي."],"answer":"لو كنت عارف، كنت حكيتهالك.","text":"Si yo lo supiera, te lo contaría.","covers":["Si yo lo supiera, te lo contaría."] },
+    { "id":"es-b2-u09-l02","kind":"listening","difficulty":2,"prompt":"اسمع الجملة واختار المعنى الصح: (2)","options":["في الليلة دي حصل حاجة غريبة.","لو كنت عارف، كنت حكيتهالك.","في الوقت ده، حدش عرف.","متضايق، قرر يمشي."],"answer":"في الليلة دي حصل حاجة غريبة.","text":"Aquella noche pasó algo extraño.","covers":["Aquella noche pasó algo extraño."] },
+    { "id":"es-b2-u09-l03","kind":"listening","difficulty":3,"prompt":"اسمع الجملة واختار المعنى الصح: (3)","options":["في الوقت ده، حدش عرف.","لو كنت عارف، كنت حكيتهالك.","في الليلة دي حصل حاجة غريبة.","متضايق، قرر يمشي."],"answer":"في الوقت ده، حدش عرف.","text":"Mientras tanto, nadie se enteró.","covers":["Mientras tanto, nadie se enteró."] },
   ],
   "es-b2-u10": [
     // ---------- مفردات (14) ----------

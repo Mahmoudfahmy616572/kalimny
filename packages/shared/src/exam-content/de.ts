@@ -44,8 +44,8 @@ export const EXAM_CONTENT_DE: Record<string, ExamContentItem[]> = {
     { "id":"de-a1-u01-s07","kind":"speaking","difficulty":1,"prompt":"تكلم عن: يُدعى","answer":"Ich spreche über heißen hier.","covers":[] },
     { "id":"de-a1-u01-s08","kind":"speaking","difficulty":2,"prompt":"تكلم عن: يسكن","answer":"Ich spreche über wohnen hier.","covers":[] },
     // ---------- سمع (3) ----------
-    { "id":"de-a1-u01-l01","kind":"listening","difficulty":1,"prompt":"اسمع الجملة واختار المعنى الصح:","options":["أهلاً، اسمي أحمد.","أنا من مصر.","___","opt1"],"answer":"أهلاً، اسمي أحمد.","text":"Hallo, ich heiße Ahmed.","covers":["Hallo, ich heiße Ahmed."] },
-    { "id":"de-a1-u01-l02","kind":"listening","difficulty":2,"prompt":"اسمع الجملة واختار المعنى الصح: (2)","options":["أنا من مصر.","أهلاً، اسمي أحمد.","___","opt1"],"answer":"أنا من مصر.","text":"Ich komme aus Ägypten.","covers":["Ich komme aus Ägypten."] },
+    { "id":"de-a1-u01-l01","kind":"listening","difficulty":1,"prompt":"اسمع الجملة واختار المعنى الصح:","options":["أهلاً، اسمي أحمد.","أنا من مصر.","اسمك إيه؟ (غير رسمية)","تشرّفت!"],"answer":"أهلاً، اسمي أحمد.","text":"Hallo, ich heiße Ahmed.","covers":["Hallo, ich heiße Ahmed."] },
+    { "id":"de-a1-u01-l02","kind":"listening","difficulty":2,"prompt":"اسمع الجملة واختار المعنى الصح: (2)","options":["أنا من مصر.","أهلاً، اسمي أحمد.","اسمك إيه؟ (غير رسمية)","تشرّفت!"],"answer":"أنا من مصر.","text":"Ich komme aus Ägypten.","covers":["Ich komme aus Ägypten."] },
     { "id":"de-a1-u01-l03","kind":"listening","difficulty":3,"prompt":"اسمع الجملة واختار المعنى الصح: (3)","options":["معنى الجملة 1","خيار 2","خيار 3","خيار 4"],"answer":"معنى الجملة 1","text":"Das ist ein Übungssatz.","covers":[] },
   ],
   "de-a1-u02": [
@@ -290,9 +290,9 @@ export const EXAM_CONTENT_DE: Record<string, ExamContentItem[]> = {
     { "id":"de-a1-u07-s07","kind":"speaking","difficulty":1,"prompt":"تكلم عن: فين","answer":"Ich spreche über wo hier.","covers":[] },
     { "id":"de-a1-u07-s08","kind":"speaking","difficulty":2,"prompt":"تكلم عن: كلمة","answer":"Ich spreche über das Wort hier.","covers":[] },
     // ---------- سمع (3) ----------
-    { "id":"de-a1-u07-l01","kind":"listening","difficulty":1,"prompt":"اسمع الجملة واختار المعنى الصح:","options":["إزاي أقول «bread» بالألمانية؟","ممكن تكرر من فضلك؟ (رسمي)","اتكلم ببطء أكتر من فضلك.","___"],"answer":"إزاي أقول «bread» بالألمانية؟","text":"Wie sagt man «bread» auf Deutsch?","covers":["Wie sagt man «bread» auf Deutsch?"] },
-    { "id":"de-a1-u07-l02","kind":"listening","difficulty":2,"prompt":"اسمع الجملة واختار المعنى الصح: (2)","options":["ممكن تكرر من فضلك؟ (رسمي)","إزاي أقول «bread» بالألمانية؟","اتكلم ببطء أكتر من فضلك.","___"],"answer":"ممكن تكرر من فضلك؟ (رسمي)","text":"Können Sie bitte wiederholen?","covers":["Können Sie bitte wiederholen?"] },
-    { "id":"de-a1-u07-l03","kind":"listening","difficulty":3,"prompt":"اسمع الجملة واختار المعنى الصح: (3)","options":["اتكلم ببطء أكتر من فضلك.","إزاي أقول «bread» بالألمانية؟","ممكن تكرر من فضلك؟ (رسمي)","___"],"answer":"اتكلم ببطء أكتر من فضلك.","text":"Bitte sprechen Sie langsamer.","covers":["Bitte sprechen Sie langsamer."] },
+    { "id":"de-a1-u07-l01","kind":"listening","difficulty":1,"prompt":"اسمع الجملة واختار المعنى الصح:","options":["إزاي أقول «bread» بالألمانية؟","ممكن تكرر من فضلك؟ (رسمي)","اتكلم ببطء أكتر من فضلك.","ده معناه إيه؟"],"answer":"إزاي أقول «bread» بالألمانية؟","text":"Wie sagt man «bread» auf Deutsch?","covers":["Wie sagt man «bread» auf Deutsch?"] },
+    { "id":"de-a1-u07-l02","kind":"listening","difficulty":2,"prompt":"اسمع الجملة واختار المعنى الصح: (2)","options":["ممكن تكرر من فضلك؟ (رسمي)","إزاي أقول «bread» بالألمانية؟","اتكلم ببطء أكتر من فضلك.","ده معناه إيه؟"],"answer":"ممكن تكرر من فضلك؟ (رسمي)","text":"Können Sie bitte wiederholen?","covers":["Können Sie bitte wiederholen?"] },
+    { "id":"de-a1-u07-l03","kind":"listening","difficulty":3,"prompt":"اسمع الجملة واختار المعنى الصح: (3)","options":["اتكلم ببطء أكتر من فضلك.","إزاي أقول «bread» بالألمانية؟","ممكن تكرر من فضلك؟ (رسمي)","ده معناه إيه؟"],"answer":"اتكلم ببطء أكتر من فضلك.","text":"Bitte sprechen Sie langsamer.","covers":["Bitte sprechen Sie langsamer."] },
   ],
   "de-a1-u08": [
     // ---------- مفردات (14) ----------
@@ -536,9 +536,9 @@ export const EXAM_CONTENT_DE: Record<string, ExamContentItem[]> = {
     { "id":"de-a2-u01-s07","kind":"speaking","difficulty":1,"prompt":"تكلم عن: الزميل","answer":"Ich spreche über der Kollege hier.","covers":[] },
     { "id":"de-a2-u01-s08","kind":"speaking","difficulty":2,"prompt":"تكلم عن: التدريب المهني","answer":"Ich spreche über die Ausbildung hier.","covers":[] },
     // ---------- سمع (3) ----------
-    { "id":"de-a2-u01-l01","kind":"listening","difficulty":1,"prompt":"اسمع الجملة واختار المعنى الصح:","options":["بشتغل بائع في محل صغير.","أختي ساكنة في كولونيا.","بكسب كفاية عيلتي.","___"],"answer":"بشتغل بائع في محل صغير.","text":"Ich arbeite als Verkäufer in einem kleinen Laden.","covers":["Ich arbeite als Verkäufer in einem kleinen Laden."] },
-    { "id":"de-a2-u01-l02","kind":"listening","difficulty":2,"prompt":"اسمع الجملة واختار المعنى الصح: (2)","options":["أختي ساكنة في كولونيا.","بشتغل بائع في محل صغير.","بكسب كفاية عيلتي.","___"],"answer":"أختي ساكنة في كولونيا.","text":"Meine Schwester wohnt in Köln.","covers":["Meine Schwester wohnt in Köln."] },
-    { "id":"de-a2-u01-l03","kind":"listening","difficulty":3,"prompt":"اسمع الجملة واختار المعنى الصح: (3)","options":["بكسب كفاية عيلتي.","بشتغل بائع في محل صغير.","أختي ساكنة في كولونيا.","___"],"answer":"بكسب كفاية عيلتي.","text":"Ich verdiene genug für meine Familie.","covers":["Ich verdiene genug für meine Familie."] },
+    { "id":"de-a2-u01-l01","kind":"listening","difficulty":1,"prompt":"اسمع الجملة واختار المعنى الصح:","options":["بشتغل بائع في محل صغير.","أختي ساكنة في كولونيا.","بكسب كفاية عيلتي.","عندك إخوات؟"],"answer":"بشتغل بائع في محل صغير.","text":"Ich arbeite als Verkäufer in einem kleinen Laden.","covers":["Ich arbeite als Verkäufer in einem kleinen Laden."] },
+    { "id":"de-a2-u01-l02","kind":"listening","difficulty":2,"prompt":"اسمع الجملة واختار المعنى الصح: (2)","options":["أختي ساكنة في كولونيا.","بشتغل بائع في محل صغير.","بكسب كفاية عيلتي.","عندك إخوات؟"],"answer":"أختي ساكنة في كولونيا.","text":"Meine Schwester wohnt in Köln.","covers":["Meine Schwester wohnt in Köln."] },
+    { "id":"de-a2-u01-l03","kind":"listening","difficulty":3,"prompt":"اسمع الجملة واختار المعنى الصح: (3)","options":["بكسب كفاية عيلتي.","بشتغل بائع في محل صغير.","أختي ساكنة في كولونيا.","عندك إخوات؟"],"answer":"بكسب كفاية عيلتي.","text":"Ich verdiene genug für meine Familie.","covers":["Ich verdiene genug für meine Familie."] },
   ],
   "de-a2-u02": [
     // ---------- مفردات (14) ----------
@@ -1028,9 +1028,9 @@ export const EXAM_CONTENT_DE: Record<string, ExamContentItem[]> = {
     { "id":"de-b1-u01-s07","kind":"speaking","difficulty":1,"prompt":"تكلم عن: يتخانقوا","answer":"Ich spreche über sich streiten hier.","covers":[] },
     { "id":"de-b1-u01-s08","kind":"speaking","difficulty":2,"prompt":"تكلم عن: الاشتراك","answer":"Ich spreche über die Gemeinsamkeit hier.","covers":[] },
     // ---------- سمع (3) ----------
-    { "id":"de-b1-u01-l01","kind":"listening","difficulty":1,"prompt":"اسمع الجملة واختار المعنى الصح:","options":["أحكي لصاحب المفضل أي حاجة.","اتخانقنا بعدين اتصالحنا.","الزميلة الصغيرة دايمًا بتساعدني.","___"],"answer":"أحكي لصاحب المفضل أي حاجة.","text":"Meinem besten Freund kann ich alles anvertrauen.","covers":["Meinem besten Freund kann ich alles anvertrauen."] },
-    { "id":"de-b1-u01-l02","kind":"listening","difficulty":2,"prompt":"اسمع الجملة واختار المعنى الصح: (2)","options":["اتخانقنا بعدين اتصالحنا.","أحكي لصاحب المفضل أي حاجة.","الزميلة الصغيرة دايمًا بتساعدني.","___"],"answer":"اتخانقنا بعدين اتصالحنا.","text":"Wir haben uns mal gestritten, sind aber wieder versöhnt.","covers":["Wir haben uns mal gestritten, sind aber wieder versöhnt."] },
-    { "id":"de-b1-u01-l03","kind":"listening","difficulty":3,"prompt":"اسمع الجملة واختار المعنى الصح: (3)","options":["الزميلة الصغيرة دايمًا بتساعدني.","أحكي لصاحب المفضل أي حاجة.","اتخانقنا بعدين اتصالحنا.","___"],"answer":"الزميلة الصغيرة دايمًا بتساعدني.","text":"Die junge Kollegin hilft mir immer.","covers":["Die junge Kollegin hilft mir immer."] },
+    { "id":"de-b1-u01-l01","kind":"listening","difficulty":1,"prompt":"اسمع الجملة واختار المعنى الصح:","options":["أحكي لصاحب المفضل أي حاجة.","اتخانقنا بعدين اتصالحنا.","الزميلة الصغيرة دايمًا بتساعدني.","الصداقة محتاجة فهم."],"answer":"أحكي لصاحب المفضل أي حاجة.","text":"Meinem besten Freund kann ich alles anvertrauen.","covers":["Meinem besten Freund kann ich alles anvertrauen."] },
+    { "id":"de-b1-u01-l02","kind":"listening","difficulty":2,"prompt":"اسمع الجملة واختار المعنى الصح: (2)","options":["اتخانقنا بعدين اتصالحنا.","أحكي لصاحب المفضل أي حاجة.","الزميلة الصغيرة دايمًا بتساعدني.","الصداقة محتاجة فهم."],"answer":"اتخانقنا بعدين اتصالحنا.","text":"Wir haben uns mal gestritten, sind aber wieder versöhnt.","covers":["Wir haben uns mal gestritten, sind aber wieder versöhnt."] },
+    { "id":"de-b1-u01-l03","kind":"listening","difficulty":3,"prompt":"اسمع الجملة واختار المعنى الصح: (3)","options":["الزميلة الصغيرة دايمًا بتساعدني.","أحكي لصاحب المفضل أي حاجة.","اتخانقنا بعدين اتصالحنا.","الصداقة محتاجة فهم."],"answer":"الزميلة الصغيرة دايمًا بتساعدني.","text":"Die junge Kollegin hilft mir immer.","covers":["Die junge Kollegin hilft mir immer."] },
   ],
   "de-b1-u02": [
     // ---------- مفردات (14) ----------
@@ -1254,7 +1254,7 @@ export const EXAM_CONTENT_DE: Record<string, ExamContentItem[]> = {
     { "id":"de-b1-u07-v13","kind":"vocab","difficulty":1,"prompt":"\"يقترح\" باللغة الهدف:","options":["vorschlagen","die Beratung","der Rat","das Problem"],"answer":"vorschlagen","covers":[] },
     { "id":"de-b1-u07-v14","kind":"vocab","difficulty":2,"prompt":"\"المشكلة\" باللغة الهدف:","options":["das Problem","die Beratung","der Rat","vorschlagen"],"answer":"das Problem","covers":[] },
     // ---------- قواعد (10) ----------
-    { "id":"de-b1-u07-g01","kind":"grammar","difficulty":1,"prompt":"اختار الصح: Ich habe das Buch ____.","options":["gelesen","liest","lesen","opt1"],"answer":"gelesen","covers":["Plusquamperfekt: hatte ... gemacht"] },
+    { "id":"de-b1-u07-g01","kind":"grammar","difficulty":1,"prompt":"اختار الصح: Ich habe das Buch ____.","options":["gelesen","liest","lesen","lese"],"answer":"gelesen","covers":["Plusquamperfekt: hatte ... gemacht"] },
     { "id":"de-b1-u07-g02","kind":"grammar","difficulty":2,"prompt":"اختار الصح: ____ Katze ist schwarz.","options":["Die","Der","Das","Eine"],"answer":"Die","covers":["Modalpartikeln in der Beratung: doch, mal, eben"] },
     { "id":"de-b1-u07-g03","kind":"grammar","difficulty":3,"prompt":"القاعدة: Beratungsformeln: Ich würde vorschlagen","options":["die Beratung","der Rat","vorschlagen","das Problem"],"answer":"die Beratung","covers":[] },
     { "id":"de-b1-u07-g04","kind":"grammar","difficulty":1,"prompt":"أكمل بالكلمة الصحيحة: der Rat","options":["der Rat","die Beratung","vorschlagen","das Problem"],"answer":"der Rat","covers":[] },
