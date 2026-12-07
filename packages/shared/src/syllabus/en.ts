@@ -13,7 +13,7 @@ const EN_B1_UNITS: SyllabusUnit[] = [
     vocabThemes: ["الأكل والطبخ", "العيلة الحديثة", "صفات الشخصية"],
     vocab: [
       { term: "grilled", ar: "متشوي" },
-      { term: "raw", ar: "نيّ" },
+      { term: "raw", ar: "نيء" },
       { term: "frozen", ar: "متجمّد" },
       { term: "spicy", ar: "حار" },
       { term: "tinned", ar: "معلّب" },
@@ -25,8 +25,8 @@ const EN_B1_UNITS: SyllabusUnit[] = [
     ],
     phrases: [
       { text: "We don't need tinned tomatoes, we need fresh ones.", ar: "مش محتاجين طماطم معلّبة، محتاجين طازة." },
-      { text: "I'm meeting my cousin at the restaurant tonight.", ar: "هقابل ابن عمي في المطعم بالليل." },
-      { text: "I'll cook dinner, and you're going to wash up.", ar: "أنا هطبخ العشا، وإنت هتغسل المواعين." },
+      { text: "I'm meeting my cousin at the restaurant tonight.", ar: "هقابله ابن عمي في المطعم بالليل." },
+      { text: "I'll cook dinner, and you're going to wash up.", ar: "أنا هطبخ العشية، وإنت هتغسل الأواني." },
       { text: "She's always so generous with her time.", ar: "هي دايماً كريمة بوقتها." },
     ],
     mustCover: [
@@ -53,7 +53,7 @@ const EN_B1_UNITS: SyllabusUnit[] = [
     vocab: [
       { term: "spend", ar: "يصرف" },
       { term: "save", ar: "يوفّر" },
-      { term: "afford", ar: "يقدر يتحمّل تمن" },
+      { term: "afford", ar: "يقدر يدفع" },
       { term: "expensive", ar: "غالي" },
       { term: "bargain", ar: "صفقة رخيصة" },
       { term: "exhausted", ar: "مرهَق جداً" },
@@ -197,7 +197,7 @@ const EN_B1_UNITS: SyllabusUnit[] = [
     level: "B1",
     sublevel: "1",
     titleAr: "زمان وكنت",
-    titleNatural: "#thewaywemet",
+    titleNatural: "The Way We Met",
     goal: "أتكلم عن عادات كانت عندي وعلاقات اتغيرت، وأوصف حالات كانت موجودة.",
     coreGrammar: [
       "past habits: used to, would (for repeated actions in the past)",
@@ -1137,7 +1137,7 @@ const EN_C1_UNITS: SyllabusUnit[] = [
     ],
     phrases: [
       { text: "Could you help me (to) move this table?", ar: "ممكن تساعدني أحرّك الترابيزة دي؟" },
-      { text: "If I hadn't checked my phone, I'd have finished the work.", ar: "لو ما كنتش بصيت على الموبايل، كنت خلصت الشغل." },
+      { text: "If I hadn't checked my phone, I would have finished the work.", ar: "لو ما كنتش بصيت على الموبايل، كنت خلصت الشغل." },
       { text: "I can't give up coffee, even though I know it's bad.", ar: "مش قادر أبطّل قهوة، رغم إني عارف إنها وحشة." },
       { text: "Let me help you with the phone settings.", ar: "خليني أساعدك في إعدادات الموبايل." },
     ],
@@ -1370,7 +1370,7 @@ const EN_C2_UNITS: SyllabusUnit[] = [
       { text: "Hardly had we sat down when the lights went out.", ar: "ما كنا قعدنا خالص لما النور قطع." },
       { text: "Had it not been for your help, we would have failed.", ar: "لولا مساعدتك، كنا هنفشل." },
       { text: "It is imperative that the report be submitted on time.", ar: "من الضروري جداً إن التقرير يتسلّم في معاده." },
-      { text: "If she had studied law, she would be a judge by now.", ar: "لو كانت درست قانون، كانت هتبقى قاضية دلوقتي." },
+      { text: "If she had studied law, she would have been a judge by now.", ar: "لو كانت درست قانون، كانت هتبقى قاضية دلوقتي." },
     ],
     mustCover: [
       "invert word order after negative and restrictive adverbials",
@@ -2206,14 +2206,14 @@ const EN_A1_UNITS: SyllabusUnit[] = [
       { term: "windy", ar: "فيه هوا" },
       { term: "jacket", ar: "جاكيت" },
       { term: "shirt", ar: "قميص" },
-      { term: "shoes", ar: "جزمة" },
-      { term: "coat", ar: "بالطو" },
-      { term: "umbrella", ar: "شمسية" },
+      { term: "shoes", ar: "أحذية" },
+      { term: "coat", ar: "معطف" },
+      { term: "umbrella", ar: "مظلة" },
     ],
     phrases: [
       { text: "It's really hot today.", ar: "الجو حر قوي النهارده." },
       { text: "I'm wearing a jacket.", ar: "أنا لابس جاكيت." },
-      { text: "Take an umbrella.", ar: "خد شمسية معاك." },
+      { text: "Take an umbrella.", ar: "خد مظلة معاك." },
       { text: "What's the weather like?", ar: "الجو عامل إيه؟" },
       { text: "It's raining outside.", ar: "بره بتمطر." },
     ],
@@ -2490,9 +2490,9 @@ const EN_A1_UNITS: SyllabusUnit[] = [
     ],
     phrases: [
       { text: "Let me introduce myself.", ar: "خليني أعرّفك بنفسي." },
-      { text: "I usually ... but today I'm ...", ar: "عادةً ... بس النهارده ..." },
+      { text: "I usually get up at seven, but today I'm working from home.", ar: "عادةً بصحى الساعة سبعة، بس النهارده ب العمل من البيت." },
       { text: "Can you say that again?", ar: "تقولها تاني؟" },
-      { text: "I'm learning English because ...", ar: "بتعلم إنجليزي عشان ..." },
+      { text: "I'm learning English because I want to talk to people.", ar: "بتعلم إنجليزي عشان تحكي مع ناس." },
       { text: "What about you?", ar: "وأنت إيه حكايتك؟" },
     ],
     mustCover: [

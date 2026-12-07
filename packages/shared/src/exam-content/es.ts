@@ -190,7 +190,7 @@ export const EXAM_CONTENT_ES: Record<string, ExamContentItem[]> = {
     // ---------- قواعد (10) ----------
     { "id":"es-a1-u05-g01","kind":"grammar","difficulty":1,"prompt":"اختار الصح: ____ frío hoy.","options":["Hace","Es","Está","Son"],"answer":"Hace","covers":["hace + adjectivo: hace frío / hace calor"] },
     { "id":"es-a1-u05-g02","kind":"grammar","difficulty":2,"prompt":"القاعدة: verbo llevar: llevo, llevas","options":["el tiempo","el clima","hace frío","hace calor"],"answer":"el tiempo","covers":[] },
-    { "id":"es-a1-u05-g03","kind":"grammar","difficulty":3,"prompt":"القاعدة: adjetivos: bueno, malo, chaud → caluroso, frío","options":["el clima","el tiempo","hace frío","hace calor"],"answer":"el clima","covers":[] },
+    { "id":"es-a1-u05-g03","kind":"grammar","difficulty":3,"prompt":"القاعدة: adjetivos: bueno, malo, caliente / frío","options":["el clima","el tiempo","hace frío","hace calor"],"answer":"el clima","covers":[] },
     { "id":"es-a1-u05-g04","kind":"grammar","difficulty":1,"prompt":"أكمل بالكلمة الصحيحة: hace frío","options":["hace frío","el tiempo","el clima","hace calor"],"answer":"hace frío","covers":[] },
     { "id":"es-a1-u05-g05","kind":"grammar","difficulty":2,"prompt":"أكمل بالكلمة الصحيحة: hace calor","options":["hace calor","el tiempo","el clima","hace frío"],"answer":"hace calor","covers":[] },
     { "id":"es-a1-u05-g06","kind":"grammar","difficulty":3,"prompt":"أكمل بالكلمة الصحيحة: la lluvia","options":["la lluvia","el tiempo","el clima","hace frío"],"answer":"la lluvia","covers":[] },
@@ -199,7 +199,7 @@ export const EXAM_CONTENT_ES: Record<string, ExamContentItem[]> = {
     { "id":"es-a1-u05-g09","kind":"grammar","difficulty":3,"prompt":"أكمل بالكلمة الصحيحة: la camisa","options":["la camisa","el tiempo","el clima","hace frío"],"answer":"la camisa","covers":[] },
     { "id":"es-a1-u05-g10","kind":"grammar","difficulty":1,"prompt":"أكمل بالكلمة الصحيحة: los zapatos","options":["los zapatos","el tiempo","el clima","hace frío"],"answer":"los zapatos","covers":[] },
     // ---------- كلام (8) ----------
-    { "id":"es-a1-u05-s01","kind":"speaking","difficulty":1,"prompt":"عبّر: الجو حلو النهارده.","answer":"Hace buen tiempo hoy.","covers":["Hace buen tiempo hoy.","describe the weather with hace ...","say what you are wearing now","ask about the weather in a city","verbo llevar: llevo, llevas","adjetivos: bueno, malo, chaud → caluroso, frío"] },
+    { "id":"es-a1-u05-s01","kind":"speaking","difficulty":1,"prompt":"عبّر: الجو حلو النهارده.","answer":"Hace buen tiempo hoy.","covers":["Hace buen tiempo hoy.","describe the weather with hace ...","say what you are wearing now","ask about the weather in a city","verbo llevar: llevo, llevas","adjetivos: bueno, malo, caliente / frío"] },
     { "id":"es-a1-u05-s02","kind":"speaking","difficulty":2,"prompt":"عبّر: الجو بارد، لابس بالطوي.","answer":"Hace frío, llevo mi abrigo.","covers":["Hace frío, llevo mi abrigo."] },
     { "id":"es-a1-u05-s03","kind":"speaking","difficulty":3,"prompt":"عبّر: الجو عامل إيه في مدريد؟","answer":"¿Qué tiempo hace en Madrid?","covers":["¿Qué tiempo hace en Madrid?"] },
     { "id":"es-a1-u05-s04","kind":"speaking","difficulty":1,"prompt":"عبّر: الشتا بتمطر كتير.","answer":"En invierno llueve mucho.","covers":["En invierno llueve mucho."] },
@@ -1964,16 +1964,16 @@ export const EXAM_CONTENT_ES: Record<string, ExamContentItem[]> = {
     // ---------- كلام (8) ----------
     { "id":"es-b2-u12-s01","kind":"speaking","difficulty":1,"prompt":"عبّر: لو كنت عارف، كنت قلتلك.","answer":"Si lo hubiera sabido, te lo habría dicho.","covers":["Si lo hubiera sabido, te lo habría dicho.","use compound subjunctive and conditional","place double object pronouns","express cause and consequence","Doble pronombre: se lo dije","Causa-consecuencia: dado que, por lo tanto"] },
     { "id":"es-b2-u12-s02","kind":"speaking","difficulty":2,"prompt":"عبّر: شرحهاله كله مرة واحدة.","answer":"Se lo explicó todo de una vez.","covers":["Se lo explicó todo de una vez."] },
-    { "id":"es-b2-u12-s03","kind":"speaking","difficulty":3,"prompt":"عبّر: محدش بلّغ، فالبنجح.","answer":"Dado que nadie avisó, fallamos.","covers":["Dado que nadie avisó, fallamos."] },
+    { "id":"es-b2-u12-s03","kind":"speaking","difficulty":3,"prompt":"عبّر: محدش بلّغ، فالبنجح.","answer":"Dado que nadie avisó, fracasamos.","covers":["Dado que nadie avisó, fracasamos."] },
     { "id":"es-b2-u12-s04","kind":"speaking","difficulty":1,"prompt":"عبّر: علشان كده، لازم نراجع كل حاجة.","answer":"Por lo tanto, hay que revisar todo.","covers":["Por lo tanto, hay que revisar todo."] },
-    { "id":"es-b2-u12-s05","kind":"speaking","difficulty":2,"prompt":"تكلم عن: الإهمال","answer":"Si lo hubiera sabido, te lo habría dicho. Dado que nadie avisó, fallamos.","covers":["Si lo hubiera sabido, te lo habría dicho.","Dado que nadie avisó, fallamos."] },
-    { "id":"es-b2-u12-s06","kind":"speaking","difficulty":3,"prompt":"تكلم عن: النتيجة","answer":"Se lo explicó todo de una vez. Dado que nadie avisó, fallamos.","covers":["Se lo explicó todo de una vez.","Dado que nadie avisó, fallamos."] },
+    { "id":"es-b2-u12-s05","kind":"speaking","difficulty":2,"prompt":"تكلم عن: الإهمال","answer":"Si lo hubiera sabido, te lo habría dicho. Dado que nadie avisó, fracasamos.","covers":["Si lo hubiera sabido, te lo habría dicho.","Dado que nadie avisó, fracasamos."] },
+    { "id":"es-b2-u12-s06","kind":"speaking","difficulty":3,"prompt":"تكلم عن: النتيجة","answer":"Se lo explicó todo de una vez. Dado que nadie avisó, fracasamos.","covers":["Se lo explicó todo de una vez.","Dado que nadie avisó, fracasamos."] },
     { "id":"es-b2-u12-s07","kind":"speaking","difficulty":1,"prompt":"تكلم عن: يدرك","answer":"Se lo explicó todo de una vez. Por lo tanto, hay que revisar todo.","covers":["Se lo explicó todo de una vez.","Por lo tanto, hay que revisar todo."] },
-    { "id":"es-b2-u12-s08","kind":"speaking","difficulty":2,"prompt":"تكلم عن: الخطأ","answer":"Dado que nadie avisó, fallamos. Por lo tanto, hay que revisar todo.","covers":["Dado que nadie avisó, fallamos.","Por lo tanto, hay que revisar todo."] },
+    { "id":"es-b2-u12-s08","kind":"speaking","difficulty":2,"prompt":"تكلم عن: الخطأ","answer":"Dado que nadie avisó, fracasamos. Por lo tanto, hay que revisar todo.","covers":["Dado que nadie avisó, fracasamos.","Por lo tanto, hay que revisar todo."] },
     // ---------- سمع (3) ----------
     { "id":"es-b2-u12-l01","kind":"listening","difficulty":1,"prompt":"اسمع الجملة واختار المعنى الصح:","options":["لو كنت عارف، كنت قلتلك.","شرحهاله كله مرة واحدة.","محدش بلّغ، فالبنجح.","علشان كده، لازم نراجع كل حاجة."],"answer":"لو كنت عارف، كنت قلتلك.","text":"Si lo hubiera sabido, te lo habría dicho.","covers":["Si lo hubiera sabido, te lo habría dicho."] },
     { "id":"es-b2-u12-l02","kind":"listening","difficulty":2,"prompt":"اسمع الجملة واختار المعنى الصح: (2)","options":["شرحهاله كله مرة واحدة.","لو كنت عارف، كنت قلتلك.","محدش بلّغ، فالبنجح.","علشان كده، لازم نراجع كل حاجة."],"answer":"شرحهاله كله مرة واحدة.","text":"Se lo explicó todo de una vez.","covers":["Se lo explicó todo de una vez."] },
-    { "id":"es-b2-u12-l03","kind":"listening","difficulty":3,"prompt":"اسمع الجملة واختار المعنى الصح: (3)","options":["محدش بلّغ، فالبنجح.","لو كنت عارف، كنت قلتلك.","شرحهاله كله مرة واحدة.","علشان كده، لازم نراجع كل حاجة."],"answer":"محدش بلّغ، فالبنجح.","text":"Dado que nadie avisó, fallamos.","covers":["Dado que nadie avisó, fallamos."] },
+    { "id":"es-b2-u12-l03","kind":"listening","difficulty":3,"prompt":"اسمع الجملة واختار المعنى الصح: (3)","options":["محدش بلّغ، فالبنجح.","لو كنت عارف، كنت قلتلك.","شرحهاله كله مرة واحدة.","علشان كده، لازم نراجع كل حاجة."],"answer":"محدش بلّغ، فالبنجح.","text":"Dado que nadie avisó, fracasamos.","covers":["Dado que nadie avisó, fracasamos."] },
   ],
   "es-c1-u01": [
     // ---------- مفردات (14) ----------
