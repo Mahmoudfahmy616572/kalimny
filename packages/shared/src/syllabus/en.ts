@@ -349,7 +349,7 @@ const EN_B1_UNITS: SyllabusUnit[] = [
     level: "B1",
     sublevel: "2",
     titleAr: "شغلانة مناسبة",
-    titleNatural: "The right job for you / Have a nice day!",
+    titleNatural: "The right job for you",
     goal: "أتكلم عن الشغل والتسوّق، وأنقل كلام الناس بالـ reported speech، وأختار بين gerund والـ infinitive.",
     coreGrammar: [
       "choosing between gerunds and infinitives: enjoy doing, decide to do",
