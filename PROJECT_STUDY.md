@@ -216,3 +216,24 @@ supabase/migrations/ SQL + دوال SECURITY DEFINER
 ### لسه ما ادرسش
 - `apps/mobile` (Flutter، قديم).
 - محتوى `en.ts` و`fr.ts` و`de.ts` و`es.ts` في السيلابس بالتفصيل (اتدرس الهيكل العام، مش كل وحدة على حدة).
+
+---
+
+## 12. ملخّصات مراجعة السيلابس (ديوان الدروس)
+
+### 11.6 مراجعة المحتوى السيلابسي الوحدة-ب-وحدة
+- خضعت ٤ سيلابس (en/fr/es/de) للمراجعة اللغوية الوحدة-ب-وحدة + تحليل برمجي ضوابط (PHRASE-WC/DUP-PHRASE/NO-*/MOJIBAKE).
+- النتائج: ٣٥ ملاحظة هيكلية (غالبها جمل قصيرة في A1)، وتكرار جمل مرتين في en.
+- أبرز ملاحظات المراجعة: أخطاء ترجمة، أخطاء عربية مكسّرة/غلط المعنى، placeholders، قواعد خاطئة، أخطاء اسمية.
+
+### 12.1 ملخص الإصلاحات السابقة (commit `ccf9cb9`)
+- **en**: umbrella→مظلة، coat→معطف، shoes→أحذية، placeholder جمل (a1-u12)، conditionalات خاطئة (c1u06/c2u02)، vocab/عربية B1.
+- **fr**: le déjeuner→الغداء، اتجاهات، جملة انتقال مكسّرة، typos `quantifieurs`→`quantificateurs`، جملة القاهرة.
+- **es**: adjetivos `chaud`→`caliente`, جملة السينما، `fallamos`→`fracasamos` (معنى مقلوب), جملة الصحة.
+- **de**: Mittagessen/Mantel/Schuhe، اتجاهات، Zukunft، `Aurede`→`Außerdem`, `Plusquamperfekt`, Das Erbe, Zuhören, Zunächst.
+- **exam-content**: تزامن `covers`/answers مع السيلابس المُصلحة + إعادة فحص (✅ `check:exam-content` passed).
+
+### 12.2 حالة المرحلة الحالية
+- الفحوصات: `check:exam-content` / `check:syllabus` / `check:unit-summaries` / typecheck / lint / test / build — كلها خضيت ✅
+- CI بعد commit `ccf9cb9`: **أخضر** ✅ (`47840250662`)
+- الـ working tree فيها ملف محلي غير مكوم (`packages/shared/src/syllabus/STUDY.md`) — مفيد للتدقيق السابق.
