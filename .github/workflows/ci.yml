@@ -31,6 +31,9 @@ jobs:
       - name: Unit summaries check
         run: npm run check:unit-summaries --workspace=packages/shared
 
+      - name: Generate Next.js route types
+        run: npm exec --workspace=apps/web -- next typegen
+
       - name: Typecheck
         run: npm run typecheck
 
