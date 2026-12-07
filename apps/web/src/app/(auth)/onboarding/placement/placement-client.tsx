@@ -10,7 +10,7 @@ import {
   type LessonPlan,
 } from "@kalimny/shared";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { SessionPanel } from "@/components/session/session-panel";
 import type { LessonAccount } from "@/lib/lessons/quota";
@@ -33,7 +33,8 @@ export function PlacementClient({ language, level, account }: Props) {
     reason: string;
   } | null>(null);
   const [loading, setLoading] = useState(false);
-  const startedAt = useRef(Date.now());
+  const [canEvaluate, setCanEvaluate] = useState(false);
+  const [startedAt] = useState(() => Date.now());
 
   const persona = useMemo(() => {
     const evaluator = getPersonaById(PLACEMENT_PERSONA_ID, level);
@@ -69,7 +70,7 @@ export function PlacementClient({ language, level, account }: Props) {
 
   const evaluate = useCallback(async () => {
     if (loading || done) return;
-    if (Date.now() - startedAt.current < 15000) return;
+    if (Date.now() - startedAt < 15000) return;
     if (messages.length < 4) return;
     setLoading(true);
     try {
@@ -96,17 +97,21 @@ export function PlacementClient({ language, level, account }: Props) {
     } finally {
       setLoading(false);
     }
-  }, [done, language, loading, messages]);
+  }, [done, language, loading, messages, startedAt]);
 
   useEffect(() => {
-    const t = setInterval(() => {
+    const tick = () => {
       if (done) return;
-      if (Date.now() - startedAt.current >= 90000) {
+      const elapsed = Date.now() - startedAt;
+      setCanEvaluate(elapsed >= 45000);
+      if (elapsed >= 90000) {
         void evaluate();
       }
-    }, 2000);
+    };
+    tick();
+    const t = setInterval(tick, 2000);
     return () => clearInterval(t);
-  }, [done, evaluate]);
+  }, [done, evaluate, startedAt]);
 
   const accept = () => {
     router.push("/");
@@ -124,7 +129,7 @@ export function PlacementClient({ language, level, account }: Props) {
         initialAccount={account}
         lessonPlan={lessonPlan}
       />
-      {!done && messages.length >= 4 && Date.now() - startedAt.current >= 45000 ? (
+      {!done && messages.length >= 4 && canEvaluate ? (
         <button
           onClick={() => void evaluate()}
           disabled={loading}

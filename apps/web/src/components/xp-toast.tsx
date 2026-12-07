@@ -3,17 +3,17 @@
 import { useEffect, useState } from "react";
 
 export function XpToast({ gained, streak }: { gained: number; streak: number }) {
-  const [visible, setVisible] = useState(false);
+  const [dismissedFor, setDismissedFor] = useState<string | null>(null);
+  const show = gained > 0 || streak > 0;
+  const toastKey = `${gained}:${streak}`;
 
   useEffect(() => {
-    if (gained > 0 || streak > 0) {
-      setVisible(true);
-      const t = setTimeout(() => setVisible(false), 3200);
-      return () => clearTimeout(t);
-    }
-  }, [gained, streak]);
+    if (!show) return;
+    const t = setTimeout(() => setDismissedFor(toastKey), 3200);
+    return () => clearTimeout(t);
+  }, [show, toastKey]);
 
-  if (!visible) return null;
+  if (!show || dismissedFor === toastKey) return null;
 
   return (
     <div className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 animate-in fade-in slide-in-from-bottom-4 duration-300">
