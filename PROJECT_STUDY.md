@@ -239,3 +239,8 @@ supabase/migrations/ SQL + دوال SECURITY DEFINER
 - تعديلات إضافية: `d2fe77b` (typos fr/de + عنوان en-b1-u10) · `8c9f1ee` (جمل إسبانية smoking/start-over) · `6cad95a` (اتجاهات/جمل).
 - CI الأخير: ✅ `47919713632` (commit `8036dc6`).
 - الـ working tree فيها ملف محلي غير مكوم (`packages/shared/src/syllabus/STUDY.md`) — مفيد للتدقيق السابق.
+
+### 12.3 اكتمال مرحلة مراجعة السيلابس
+- تمت مراجعة + إصلاح P0 + sync exam-content لكل اللغات الأربعة (en/fr/es/de).
+- الباقي من ملاحظات P1/P2 (تكرارات، تنوع مستويات، قواعد متبقية) مسجّلين في الـ backlog.
+- الفحوصات والـ CI كلها خضيت بعد آخر commit (84135b) ✅
