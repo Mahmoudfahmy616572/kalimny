@@ -27,51 +27,68 @@ const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
 function buildOverview(u) {
   const grammar = (u.coreGrammar || []).join("؛ ");
   const themes = (u.vocabThemes || []).join("، ");
-  const p0 = u.phrases?.[0];
-  const p1 = u.phrases?.[1];
-  const firstPhrase = p0 ? `«${p0.text}»` : "";
-  const secondPhrase = p1 ? ` و«${p1.text}»` : "";
+  const picked = (u.phrases || []).slice(0, 3);
+  const phrases = picked.map((p) => `«${p.text}»`).join(" و");
   return (
     `في وحدة «${u.titleAr}» (${u.titleNatural ?? ""})، الهدف إنك ${u.goal ?? ""} ` +
     `غطّينا القواعد الأساسية: ${grammar}. ` +
     `وركّزنا على المفردات في محاور: ${themes}. ` +
-    `ومن الجمل اللي اتدربنا عليها ${firstPhrase}${secondPhrase}. ` +
+    `ومن الجمل اللي اتدربنا عليها ${phrases}. ` +
     `ليّن تخلص الوحدة دي، لازم تكون قادر تستخدم الكلام ده في محادثة حقيقية مع المدرّس.`
   );
+}
+
+/** يختار عناصر من الوحدة (بالتناوب لو العدد قليل) عشان المحتوى يفضل من السيلابس. */
+function pick(items, start, count) {
+  const out = [];
+  if (!items.length) return out;
+  for (let i = start; out.length < count && i < start + items.length; i++) {
+    const item = items[i % items.length];
+    if (!out.includes(item)) out.push(item);
+  }
+  return out;
 }
 
 function buildSkills(u) {
   const phrases = u.phrases || [];
   const vocab = u.vocab || [];
-  const p0 = phrases[0];
-  const p1 = phrases[1] ?? phrases[0];
-  const p2 = phrases[2] ?? phrases[0];
-  const v0 = vocab[0];
   const theme = (u.vocabThemes || [])[0] ?? "الموضوع";
+  const grammarPoint = (u.coreGrammar || [])[0] ?? "قواعد الوحدة";
 
-  const readingText = [p0, p1].filter(Boolean).map((p) => p.text).join(" ");
-  const readingAnswer = [p0, p1].filter(Boolean).map((p) => p.ar).join(" / ");
+  // قراءة: نص مكوّن من جمل الوحدة + معناه بالعربي للمراجعة الذاتية.
+  const readingPhrases = pick(phrases, 0, 3);
+  // كتابة: ثلاث جمل نموذجية بنفس قاعدة الوحدة.
+  const writingPhrases = pick(phrases, 0, 3);
+  // استماع: مفردات الوحدة (الكلمة + معناها).
+  const listeningWords = pick(vocab, 0, 3);
+  // تحدث: جمل تانية من الوحدة للتدريب على النطق.
+  const speakingPhrases = pick(phrases, 2, 3);
+
+  const texts = (items) => items.map((p) => p.text).join(" ");
+  const meanings = (items) => items.map((p) => p.ar).join(" / ");
+  const words = (items) => items.map((v) => v.term).join("، ");
+  const wordMeanings = (items) => items.map((v) => v.ar).join(" / ");
 
   return {
     reading: {
       instruction: "اقرأ النص وجاوب: إيه اللي بيقوله الكاتب، وإيه معنى الجملة؟",
-      prompt: readingText,
-      modelAnswer: readingAnswer,
+      prompt: texts(readingPhrases),
+      modelAnswer: meanings(readingPhrases),
     },
     writing: {
-      instruction: `اكتب ٣ جمل قصيرة عن «${theme}»، زي المثال واستخدم نفس القواعد.`,
-      prompt: p0 ? p0.text : "",
-      modelAnswer: p0 ? p0.ar : "",
+      instruction: `اكتب ٣ جمل قصيرة عن «${theme}» باستخدام: ${grammarPoint}.`,
+      prompt: texts(writingPhrases),
+      modelAnswer: meanings(writingPhrases),
     },
     listening: {
-      instruction: "اسمع الكلمة وقل معناها بالعربي:",
-      prompt: v0 ? v0.term : "",
-      modelAnswer: v0 ? v0.ar : "",
+      instruction: "اسمع الكلمات وقل معناها بالعربي:",
+      prompt: words(listeningWords),
+      modelAnswer: wordMeanings(listeningWords),
     },
     speaking: {
-      instruction: "قول بالصوت:",
-      prompt: p2 ? p2.text : "",
-      modelAnswer: p2 ? p2.ar : "",
+      instruction: "قول بالصوت: اقرأ الجمل بصوت عالي وجرّب نطقها.",
+      prompt: texts(speakingPhrases),
+      modelAnswer: meanings(speakingPhrases),
     },
   };
 }
