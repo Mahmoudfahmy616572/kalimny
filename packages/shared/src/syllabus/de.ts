@@ -231,7 +231,7 @@ const DE_A1_UNITS: SyllabusUnit[] = [
       { term: "der Bahnhof", ar: "محطة قطار" },
       { term: "links", ar: "يسار" },
       { term: "rechts", ar: "يمين" },
-      { term: "geradeaus", ar: "كله قدام" },
+      { term: "geradeaus", ar: "مباشرة" },
       { term: "neben", ar: "جنب" },
       { term: "weit", ar: "بعيد" },
       { term: "das Viertel", ar: "الحي/المنطقة" },
