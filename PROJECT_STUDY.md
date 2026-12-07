@@ -1,7 +1,7 @@
 # دراسة مشروع كلمني (Kalimny)
 
 ملف ملخص للمشروع، اتعمل عشان يتراجع فيه بدل ما يتقري الكود كل مرة.
-آخر تحديث: 24 أكتوبر 2026. الـ commit الأخير: `3c8c71a`.
+آخر تحديث: 7 ديسمبر 2026. الـ commit الأخير: `ded7eb0`.
 
 ---
 
@@ -30,7 +30,8 @@ packages/shared/     TypeScript خام (من غير build) — المنطق وا
 supabase/migrations/ SQL + دوال SECURITY DEFINER
 ```
 
-أوامر من جذر المشروع: `npm run dev` / `build` / `lint` / `typecheck`.
+أوامر من جذر المشروع: `npm run dev` / `build` / `lint` / `typecheck` / `test`.
+فحوصات المحتوى الثابت: `npm run check:syllabus --workspace=packages/shared` و`check:exam-content` و`check:unit-summaries`. الـ CI (`.github/workflows/ci.yml`) بيشغّلهم مع lint/typecheck/test على كل push وPR.
 
 ملاحظة: `apps/web/AGENTS.md` بيقول إن الـ Next.js في المشروع نسخة فيها تغييرات
 كسّارة، ولازم قبل أي كود جديد نقرا الأدلة في `node_modules/next/dist/docs/`.
@@ -49,12 +50,15 @@ supabase/migrations/ SQL + دوال SECURITY DEFINER
 | `persona.ts` | الشخصيات الـ 8 + `buildSystemInstructions` (بيبني البرومبت الكامل) |
 | `voice.ts` | عقد `VoiceProvider` + أحداث `VoiceEvent` الموحّدة + `LessonPlan` + ثوابت Gemini (الموديل `gemini-3.8-live`، معدلات PCM 16k/24k) |
 | `scenarios.ts` | لم أدرسه بعد بالتفصيل |
+| `exams.ts` و`exam-content/` | بنوك أسئلة ثابتة: 35 سؤال لكل وحدة (14 vocab / 10 grammar / 8 speaking / 3 listening)، والامتحان 10 أسئلة |
+| `unit-summary/` و`unit-summaries/` | الملخص الأساسي لكل وحدة: overview + المهارات الأربعة، مولّد من السيلابس كبيانات ثابتة |
 | `index.ts` | بيصدّر كل ده |
 
 ### طبقة المنهج (syllabus)
 - `syllabus/types.ts`: نوع `SyllabusUnit` (id, level, sublevel, goal, coreGrammar, vocab, phrases, mustCover, canExplore...) + `toCurriculumUnit` اللي بيحوّله للشكل اللي البرومبت بيقراه.
-- `syllabus/index.ts`: خريطة `SYLLABUS`. **حالياً فيها `en` بس.** أي لغة/مستوى مش موجود بيرجع للـ spine المشترك في `curriculum.ts`.
-- `syllabus/en.ts`: منهج الإنجليزي A1.1/A1.2 (مبني على كتب مرجعية، مكتوب يدوياً).
+- `syllabus/index.ts`: خريطة `SYLLABUS` فيها **اللغات الأربعة** en/fr/es/de و`getSyllabusUnits`. أي لغة/مستوى مش موجود بيرجع للـ spine المشترك في `curriculum.ts`.
+- `syllabus/{en,fr,es,de}.ts`: منهج مكتوب يدوياً لكل لغة من A1 لـ C2 (244 وحدة: en 64، و60 لكل لغة من الباقي).
+- `scripts/generate-unit-summaries.mjs`: بيولّد `unit-summaries/{lang}.ts` من المنهج — بيانات ثابتة، مفيش توليد وقت الجلسة.
 
 ---
 
@@ -84,6 +88,8 @@ supabase/migrations/ SQL + دوال SECURITY DEFINER
    - بيبعت المدة الفعلية، والسيرفر بيعمل `endLesson` (خصم الدقايق الفعلية).
    - بعد الرد، في `after()` بيشغّل توليد الملخص (Gemini Flash).
    - الـ UI بيعمل polling على `api/voice/summary-status`.
+   - التقدّم للوحدة الجاية **بالامتحان بس** (`/exam` + `api/exam` / `api/exam/submit`): 10 أسئلة من بنك 35 لكل وحدة.
+   - كارت "جاهز" بعد الجلسة بيروح لـ `/unit-summary?session=...`: الملخص الأساسي (من السيلابس) فوق ملخص الجلسة الـ AI.
 
 ### طبقة الـ quota (`lib/lessons/quota.ts`)
 - بتاعة `import "server-only"`.
@@ -121,6 +127,7 @@ supabase/migrations/ SQL + دوال SECURITY DEFINER
 | 0012 | السماح بتحدي 5 دقايق في `start_lesson` |
 | 0013 | الأداء: `get_session_recap_text` + `get_session_bootstrap` |
 | 0014 | XP وستريك: `award_xp` + `get_leaderboard` + `get_my_rank` |
+| 0015–0018 | إصلاح دوال المستخدم، امتحانات الدروس، تقييد التقدّم بالامتحان، وXP idempotency مع إعادة محاولات الامتحان |
 
 **ملاحظة:** نفس اسم الدالة بيتكرر في أكتر من migration (زي `start_lesson` في 0001 و0002 و0004 و0012). الأحدث هو اللي شغال.
 
@@ -141,7 +148,7 @@ supabase/migrations/ SQL + دوال SECURITY DEFINER
 
 - `lib/xp/actions.ts`: `awardXp(minutes)` بيستدعي RPC `award_xp` وبيعمل `updateTag` للكاش.
 - `lib/xp/read.ts`: قراءة الـ XP. `leaderboard-actions.ts`: الليدر بورد.
-- شرط تقدّم الوحدة: `SESSION_COMPLETE_RATIO = 0.6`. لو الجلسة أقل من 60% من وقتها الوحدة بتتكرر.
+- **التقدّم للوحدة الجاية بالامتحان فقط**: `SESSION_COMPLETE_RATIO = 0.6` بيحدد إن الجلسة "جاهزة" للامتحان، والنجاح في الامتحان (10 أسئلة من بنك 35) هو اللي بيحرّك مؤشر الوحدة.
 
 ---
 
@@ -149,6 +156,8 @@ supabase/migrations/ SQL + دوال SECURITY DEFINER
 
 - `page.tsx`: الرئيسية (اختيار اللغة والمستوى والشخصية)
 - `session/`: الجلسة الصوتية
+- `exam/` و`api/exam/` و`api/exam/submit/`: امتحان ما بعد الجلسة
+- `unit-summary/`: الملخص الأساسي (من السيلابس) + ملخص الجلسة الـ AI
 - `review/`: مراجعة الملخصات
 - `(auth)/`: login، signup، verify (OTP)، onboarding، placement
 - `(app)/`: flashcards، leaderboard، mistakes، profile، streak-alert
@@ -159,13 +168,8 @@ supabase/migrations/ SQL + دوال SECURITY DEFINER
 
 ## 10. ملاحظات ومشاكل لاحظتها
 
-1. **تعديلات غير متعمّدة (uncommitted):** فيه 3 ملفات معدّلة:
-   `packages/shared/src/syllabus/de.ts` و`es.ts` و`fr.ts` (حوالي 557 سطر لكل ملف).
-   المحتوى الجديد فيه منهج كامل، **لكن `syllabus/index.ts` لسه بيسجّل `en` بس**،
-   يعني الملفات دي مش هتتقري لحد ما تتضاف في الـ `SYLLABUS` map.
-   كمان الـ git بيحذّر من CRLF/LF في الملفات دي.
-2. **README متأخر:** بيقول `personas.ts` والملف الفعلي `persona.ts`، وجدول الـ migrations
-   وقف عند 0008 والمشروع فيه لحد 0014. الـ README كمان مش فيه `scenarios.ts` ولا `syllabus/`.
+1. **إجابات speaking قالبية متبقية:** حوالي 210 سؤال (fr 117 / es 28 / de 65) لسه بيستخدموا `Je parle de…` / `Hablo de…` / `Ich spreche über…`. جمل الوحدات دي كلها مستخدمّة كإجابات حقيقية، ودمج أي جملتين بيتعدّى حد الـ 14 كلمة الـ checker. الـ check ناجح معاهم؛ ملئهم محتاج جمل جديدة تتألّف في السيلابس.
+2. **Next.js:** إصدار 16.4.2 عنده تنبيه أمني recommend upgrade; الترقية بتتم في worktree منفصل (`security-upgrade`) عشان ما تتعارضش مع التعديلات المحلية.
 3. **برومبت الشخصية:** فيه عنوانين متكررين تقريباً: `## Language rules` وبعده `## Language recognition (CRITICAL)`. ممكن ينضفوا.
 4. **curriculum.ts:** فيه عنوان فيه "مastery" بحروف إنجليزية وسط عربي (C2-u06). تحسين شكلي بس.
 5. **Next.js:** الـ AGENTS.md بيقول إن فيه breaking changes. أي كود Next جديد لازم يتراجع في `node_modules/next/dist/docs/` الأول.
