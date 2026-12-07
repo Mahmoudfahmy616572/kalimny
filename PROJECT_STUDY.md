@@ -1,7 +1,7 @@
 # دراسة مشروع كلمني (Kalimny)
 
 ملف ملخص للمشروع، اتعمل عشان يتراجع فيه بدل ما يتقري الكود كل مرة.
-آخر تحديث: 7 ديسمبر 2026. الـ commit الأخير: `ded7eb0`.
+آخر تحديث: 7 ديسمبر 2026. الـ commit الأخير: `e1463a8`.
 
 ---
 
@@ -169,7 +169,7 @@ supabase/migrations/ SQL + دوال SECURITY DEFINER
 ## 10. ملاحظات ومشاكل لاحظتها
 
 1. **الامتحانات:** كل بنوك الوحدات (244) فيها إجابات speaking حقيقية من جمل الوحدة، والـ check بيضمن التفرد والتغطية.
-2. **Next.js:** إصدار 16.4.2 عنده تنبيه أمني recommend upgrade; الترقية بتتم في worktree منفصل (`security-upgrade`) عشان ما تتعارضش مع التعديلات المحلية.
+2. **Next.js:** تمت الترقية من 16.4.2 إلى **16.5.0** (إصلاح تنبيه أمني) مع `experimental.agentUpgrade = "security"`؛ الـ `npm audit` نظيف (0 ثغرات).
 3. **برومبت الشخصية:** فيه عنوانين متكررين تقريباً: `## Language rules` وبعده `## Language recognition (CRITICAL)`. ممكن ينضفوا.
 4. **curriculum.ts:** فيه عنوان فيه "مastery" بحروف إنجليزية وسط عربي (C2-u06). تحسين شكلي بس.
 5. **Next.js:** الـ AGENTS.md بيقول إن فيه breaking changes. أي كود Next جديد لازم يتراجع في `node_modules/next/dist/docs/` الأول.
@@ -177,13 +177,42 @@ supabase/migrations/ SQL + دوال SECURITY DEFINER
 
 ---
 
-## 11. لسه ما اتدرسش بالتفصيل
+## 11. دراسة المكونات اللي اتتبقت
 
-- `apps/web/src/components/session/session-panel.tsx` وتنظيم الـ orchestration
-- `lib/voice/gemini-live-provider.ts` و`lib/voice/audio.ts` (التفاصيل)
-- `components/session/avatar/*` (الأفاتار 3D)
-- `lib/lessons/summary.ts` و`lib/preferences.ts`
-- `app/(app)/*` وصفحات الـ flashcards والـ mistakes
-- `apps/mobile` (Flutter، قديم)
-- `packages/shared/src/scenarios.ts`
-- محتوى `en.ts` و`fr.ts` و`de.ts` و`es.ts` بالتفصيل
+### 11.1 تنظيم الجلسة (`session-panel.tsx`)
+- `SessionPanel` بيدير الدورة: idle → connecting → live → ended، مع refs (`sessionIdRef`, `startedAtRef`, `turnsRef`, `providerRef`, `micStopRef`...) عشان يتجنب stale closures.
+- `commit(role, text, corrections)` بيضيف turn (بيدمج التكرار المتتالي)، بيبعث `kalimny:transcript` (بيستخدمه الـ placement)، وبيعلّق التصحيحات على آخر turn بتاع المتعلم.
+- `handleEvent` بيترجم أحداث `VoiceEvent`: transcript → commit أو live buffer، `audio-out` → `PcmPlayer.enqueue`، `interrupted` → `player.interrupt`، `correction` → تصحيح، `turn-complete` → تفريغ البفرات.
+- `settle()` بيعمل `POST /api/voice/lesson/end` بـ `keepalive`: بيحسب الدقايق الفعلية أو يلغي الحجز لو الصوت ما وصلش لحالة live؛ وبيصفّر الـ refs الأول عشان مايتكررش (pagehide + stop مع بعض).
+- `stop()` بيقفل المايك والـ provider والـ player. كارت الملخص بيعمل polling على `/api/voice/summary-status` بـ backoff [1.2s..4s] بحد أقصى 14 محاولة.
+- `start()` بينادي `getSessionRecap` (من آخر جلسة) و`/api/voice/token`، بيبني `LessonPlan` مع `## SCENARIO (ROLEPLAY)` و`## RECENT CONTEXT` (آخر 4 turns بحد 400 حرف)، ويشترك في أحداث الـ provider.
+- كارت "جاهز" بيروح لـ `/exam?session=…` و`/unit-summary?session=…`؛ الامتحان 10 أسئلة و70% نجاح.
+
+### 11.2 طبقة الصوت (`gemini-live-provider.ts` و`audio.ts`)
+- `VoiceProvider` عقد: `connect / disconnect / sendAudio / sendText / on`. الموديل `gemini-3.8-live`، مدخل 16kHz ومخرج 24kHz، setup بـ `responseModalities:["AUDIO"]` و`temperature 0.6` وصوت من الشخصية و`slidingWindow` لضغط السياق وtranscription عربية + لغة الهدف.
+- إعادة اتصال بـ backoff [500ms..8s] باستخدام `resumptionHandle`؛ الأحداث موحّدة: status/transcript/audio-out/interrupted/turn-complete/correction/usage/error.
+- `usage` و`correction` معرّفين في العقد لكن الـ provider مش بيطلعهم (الـ `usageMetadata` مش بيتقرا، وGemini مش بيبعث `correction`) — limitations موثّقة في README.
+- `startMicCapture`: `getUserMedia` mono + AudioWorklet (`pcm-capture`) **مش متوصل بـ destination** عشان مايجيش صدى؛ تحويل Float32 إلى Int16.
+- `PcmPlayer`: AudioContext 24kHz → Analyser (fft 256) → destination؛ `enqueue` بجدولة متسلسلة، `interrupt` بيوقف المصادر، و`getLevel` = RMS×4.5 (مع envelope صناعي لو الصوت مش بيوصل للـ analyser) — وده بيغذّي حركة الأفاتار.
+
+### 11.3 الأفاتار 3D (`components/session/avatar/*`)
+- `avatar.tsx` بيعمل dynamic import (ssr:false) مع Orb كـ skeleton؛ `avatar-scene.tsx` R3F Canvas بكاميرا وإضاءة ثابتة.
+- `character.tsx` **مفيش GLTF ولا morph targets ولا skinning** — كل الشكل primitives (capsules/spheres/torus) من `persona-look.ts` (٨ لوكات للشخصيات).
+- `useFrame` بيدمج `getLevel()` مع حركة الفم، الرمش كل 2.4–5.6s، إيماءات الكلام، `waveKey` (تحية 2.6s)، `cheerKey` (فرحة 1.5s)، والـ mood (happy/excited/thinking/listening/neutral) اللي بيحسبه `session-panel` من حالة الجلسة وكلام المدرّس. `AvatarProbe` للتشخيص بس (`?debug=1`).
+
+### 11.4 الملخص والـ preferences
+- `lib/lessons/summary.ts` (server-only): `gemini-3.8-flash`، ترانسكريبت لحد 16k حرف، برومبت بيفضّل 5–12 كلمة / 3–6 عبارات / 1–3 قواعد بصيغة JSON صارمة + محاولة إصلاح واحدة. `generateAndSaveSummary()` بيشتغل جوّه `after()` بـ service_role، وبيحرّك الوحدة بس لو الوقت كامل ومفيش بنك امتحان (`advance = timeComplete && !hasExamBank`).
+- الجدول `lesson_summaries` RLS select-own والكتابة عبر RPC service_role فقط؛ العميل بيعمل polling على `/api/voice/summary-status`.
+- `lib/preferences.ts` (server-only): `getUserPreferences`، `getLessonPlanContext` (RPC)، و`getSessionBootstrap` (RPC واحدة للسياق + الرصيد). `recapWords` = أول 3 كلمات من آخر ملخص بنفس اللغة؛ الكتابة عبر `save_home_preferences` و`save_user_preferences` (zod validation).
+
+### 11.5 صفحات `(app)` والـ scenarios
+- `/flashcards`: server action بيقرأ `lesson_summaries` (words/phrases) ويعمل dedup case-insensitive، أول 50 كارت؛ التقليب محلي من غير حفظ.
+- `/mistakes`: 3 أقسام (كلمات/عبارات/قواعد) من نفس الجدول مع dedup، وروابط لـ `/flashcards` و`/review`.
+- `/leaderboard`: RPC `get_leaderboard(p_limit=10)` + `get_my_rank()` لو المستخدم بره العشرة؛ ميداليات للثلاثة الأوائل وصفّه مخصصة للمستخدم.
+- `/profile`: 4 كروت (XP/ستريك/جلسات/دقايق) من `getXpFull()` — مش موجود في الـ header (بالـ URL بس).
+- `streak-alert.tsx` على الرئيسية: 4 حالات حسب `last_session_date` والستريك. `session/recap-actions.ts`: RPC `get_session_recap_text` (آخر جلستين، 5 كلمات/3 عبارات لكل واحدة).
+- `scenarios.ts`: 6 سيناريوهات (restaurant/airport/interview/introduction/shopping/taxi)؛ الاختيار query param `&scenario=` من `start-panel`، وبيتحقن كـ `## SCENARIO (ROLEPLAY)` في الـ lessonPlan — مش محفوظ في DB.
+
+### لسه ما ادرسش
+- `apps/mobile` (Flutter، قديم).
+- محتوى `en.ts` و`fr.ts` و`de.ts` و`es.ts` في السيلابس بالتفصيل (اتدرس الهيكل العام، مش كل وحدة على حدة).
