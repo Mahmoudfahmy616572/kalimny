@@ -283,7 +283,7 @@ export function SessionPanel({
           break;
       }
     },
-    [commit],
+    [commit, correctionsByTurn, turns],
   );
 
   /**
@@ -597,7 +597,7 @@ export function SessionPanel({
 
       setPhase("idle");
     }
-  }, [handleEvent, effectiveLessonMinutes, persona, activeLessonPlan, activeUnitIndex, settle]);
+  }, [handleEvent, effectiveLessonMinutes, persona, activeLessonPlan, activeUnitIndex, scenarioId, settle]);
 
   const toggleMic = useCallback(async () => {
     const next = !micOnRef.current;
