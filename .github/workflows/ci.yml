@@ -28,6 +28,9 @@ jobs:
       - name: Syllabus check
         run: npm run check:syllabus --workspace=packages/shared
 
+      - name: Unit summaries check
+        run: npm run check:unit-summaries --workspace=packages/shared
+
       - name: Typecheck
         run: npm run typecheck
 
