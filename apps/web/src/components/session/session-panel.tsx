@@ -126,6 +126,11 @@ export function SessionPanel({
   const startedAtRef = useRef<number | null>(null);
   // نسخة refs من turns عشان settle() تقدر تبعت transcript من غير ما تبقى قديمة.
   const turnsRef = useRef<Turn[]>([]);
+  // نسخة refs من التصحيحات عشان handleEvent (الثابت) يشوف أحدث قيمة.
+  const correctionsRef = useRef<Record<number, Correction[]>>({});
+  useEffect(() => {
+    correctionsRef.current = correctionsByTurn;
+  }, [correctionsByTurn]);
   // بيانات الجلسة الحالية عشان settle() تبعتها مع التسوية (ترجمة الملخص).
   const lessonMetaRef = useRef<{
     language: LanguageCode;
@@ -263,7 +268,7 @@ export function SessionPanel({
             const lastCorrections = (() => {
               const lastUser = [...turnsRef.current].reverse().find((t) => t.role === "user");
               if (!lastUser) return undefined;
-              return correctionsByTurn[lastUser.id] || turns.find((t) => t.id === lastUser.id)?.corrections;
+              return correctionsRef.current[lastUser.id] || lastUser.corrections;
             })();
             commit("user", liveUserRef.current, lastCorrections);
           }
@@ -283,7 +288,7 @@ export function SessionPanel({
           break;
       }
     },
-    [commit, correctionsByTurn, turns],
+    [commit],
   );
 
   /**
@@ -597,7 +602,7 @@ export function SessionPanel({
 
       setPhase("idle");
     }
-  }, [handleEvent, effectiveLessonMinutes, persona, activeLessonPlan, activeUnitIndex, scenarioId, settle]);
+  }, [handleEvent, effectiveLessonMinutes, persona, activeLessonPlan, activeUnitIndex, settle, scenarioId]);
 
   const toggleMic = useCallback(async () => {
     const next = !micOnRef.current;

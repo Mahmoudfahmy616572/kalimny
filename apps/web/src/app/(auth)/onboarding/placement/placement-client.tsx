@@ -33,8 +33,13 @@ export function PlacementClient({ language, level, account }: Props) {
     reason: string;
   } | null>(null);
   const [loading, setLoading] = useState(false);
-  const [canEvaluate, setCanEvaluate] = useState(false);
   const [startedAt] = useState(() => Date.now());
+  const [canFinish, setCanFinish] = useState(false);
+
+  useEffect(() => {
+    const t = setTimeout(() => setCanFinish(true), 45000);
+    return () => clearTimeout(t);
+  }, []);
 
   const persona = useMemo(() => {
     const evaluator = getPersonaById(PLACEMENT_PERSONA_ID, level);
@@ -100,16 +105,12 @@ export function PlacementClient({ language, level, account }: Props) {
   }, [done, language, loading, messages, startedAt]);
 
   useEffect(() => {
-    const tick = () => {
+    const t = setInterval(() => {
       if (done) return;
-      const elapsed = Date.now() - startedAt;
-      setCanEvaluate(elapsed >= 45000);
-      if (elapsed >= 90000) {
+      if (Date.now() - startedAt >= 90000) {
         void evaluate();
       }
-    };
-    tick();
-    const t = setInterval(tick, 2000);
+    }, 2000);
     return () => clearInterval(t);
   }, [done, evaluate, startedAt]);
 
@@ -129,7 +130,7 @@ export function PlacementClient({ language, level, account }: Props) {
         initialAccount={account}
         lessonPlan={lessonPlan}
       />
-      {!done && messages.length >= 4 && canEvaluate ? (
+      {!done && canFinish && messages.length >= 4 ? (
         <button
           onClick={() => void evaluate()}
           disabled={loading}
