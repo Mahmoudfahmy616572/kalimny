@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
   transpilePackages: ["@kalimny/shared"],
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    agentUpgrade: "security",
+  },
   turbopack: {
     rules: {
       "*.css": {
