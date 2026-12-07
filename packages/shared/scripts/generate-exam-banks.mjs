@@ -37,7 +37,9 @@ const tsc = path.join(
 
 const OUT_DIR = path.join(packageRoot, "src", "exam-banks");
 const MODEL = process.env.EXAM_MODEL || "gemini-3.8-flash";
-const MAX_ATTEMPTS = 3;
+// مراجع من موديل مختلف عشان ما يوافقش على أخطاء نفسه.
+const REVIEW_MODEL = process.env.EXAM_REVIEW_MODEL || "gemini-3.1-pro-preview";
+const MAX_ATTEMPTS = 8;
 
 const COUNTS = { vocab: 14, grammar: 10, speaking: 8, listening: 3 };
 const PREFIX = { vocab: "v", grammar: "g", speaking: "s", listening: "l" };
@@ -134,6 +136,10 @@ function buildPrompt(language, unit, feedback) {
     `- 3: contextual: combine grammar and vocab, or cover a mustCover point.`,
     `- Spread difficulties across all four kinds: about a third of each kind at each level.`,
     ``,
+    `## Coverage (mandatory)`,
+    `- Every item of "mustCover" and "coreGrammar", and every phrase "text", must be covered by at least one question.`,
+    `- "covers" of each question: the exact strings (copied character for character) from mustCover, coreGrammar, or phrase texts that this question tests. Use [] if none.`,
+    ``,
     `## Quality`,
     `- Every question tests something different. No two prompts or answers may be the same or almost the same.`,
     `- Options: exactly 4 for vocab, grammar, and listening; all distinct; the answer appears in options exactly once.`,
@@ -141,7 +147,7 @@ function buildPrompt(language, unit, feedback) {
     ``,
     `## Output`,
     `Return JSON only, no markdown:`,
-    `{"questions":[{"kind":"vocab|grammar|speaking|listening","difficulty":1,"prompt":"...","text":"(listening only)","options":["..."],"answer":"..."}]}`,
+    `{"questions":[{"kind":"vocab|grammar|speaking|listening","difficulty":1,"prompt":"...","text":"(listening only)","options":["..."],"answer":"...","covers":["..."]}]}`,
   ];
   if (feedback && feedback.length > 0) {
     lines.push(
@@ -222,7 +228,72 @@ function validate(questions, unit) {
     if (!questions.some((q) => q?.difficulty === d)) problems.push(`no question at difficulty ${d}`);
   }
 
+  const covered = new Set(
+    questions.flatMap((q) => (Array.isArray(q?.covers) ? q.covers.map(norm) : [])),
+  );
+  const required = [
+    ...unit.mustCover.map((t) => ["mustCover", t]),
+    ...unit.coreGrammar.map((t) => ["coreGrammar", t]),
+    ...unit.phrases.map((p) => ["phrase", p.text]),
+  ];
+  for (const [kind, text] of required) {
+    if (!covered.has(norm(text))) problems.push(`${kind} not covered by any question: "${text}"`);
+  }
+
   return problems;
+}
+
+function buildReviewPrompt(language, unit, questions) {
+  const L = LANGUAGE_NAMES[language];
+  return [
+    `You are a strict ${L} examiner reviewing exam questions written for an Egyptian Arabic speaker.`,
+    `Judge each question on its own. Be strict: a wrong answer key is worse than a rejected question.`,
+    ``,
+    `## Unit`,
+    JSON.stringify(unitContext(unit), null, 2),
+    ``,
+    `## Checks for every question`,
+    `1. The "answer" is correct in ${L} (or correct Arabic meaning, for meaning questions).`,
+    `2. For multiple-choice questions, exactly one option is correct. No distractor is also a valid answer.`,
+    `3. For grammar questions, the answer is the only grammatically correct form in context.`,
+    `4. The Arabic instruction is clear and unambiguous.`,
+    `5. The question relies only on this unit's content.`,
+    ``,
+    `## Questions`,
+    JSON.stringify(questions, null, 2),
+    ``,
+    `## Output`,
+    `Return JSON only, no markdown, one entry per question in the same order:`,
+    `{"reviews":[{"index":1,"ok":true,"problem":""}]}`,
+    `"problem" is empty when ok is true; otherwise describe the exact issue in one short sentence.`,
+  ].join("\n");
+}
+
+async function reviewUnit(apiKey, language, unit, questions) {
+  let parsed;
+  try {
+    parsed = await callModel(apiKey, buildReviewPrompt(language, unit, questions), REVIEW_MODEL);
+  } catch (error) {
+    if (error?.fatal) throw error;
+    const msg = error instanceof Error ? error.message : "error";
+    return { problems: [`review response was not valid JSON (${msg})`], verdicts: [] };
+  }
+  const reviews = Array.isArray(parsed?.reviews) ? parsed.reviews : [];
+  if (reviews.length !== questions.length) {
+    return {
+      problems: [`review returned ${reviews.length} verdicts for ${questions.length} questions`],
+      verdicts: [],
+    };
+  }
+  const problems = [];
+  const verdicts = questions.map((q, i) => {
+    const r = reviews[i];
+    const ok = r?.ok === true;
+    const problem = ok ? "" : String(r?.problem || "answer key is doubtful").trim();
+    if (!ok) problems.push(`#${i + 1} (${q?.kind}): ${problem}`);
+    return { id: q.id, ok, problem };
+  });
+  return { problems, verdicts };
 }
 
 function orderQuestions(questions, unitId) {
@@ -243,34 +314,73 @@ function orderQuestions(questions, unitId) {
 }
 
 function parseModelJson(text) {
-  const cleaned = String(text ?? "")
+  let cleaned = String(text ?? "")
     .trim()
     .replace(/^```(?:json)?\s*/i, "")
-    .replace(/\s*```$/, "");
-  return JSON.parse(cleaned);
+    .replace(/\s*```$/g, "");
+  const match = cleaned.match(/\{[\s\S]*\}/);
+  if (match) {
+    cleaned = match[0];
+  }
+  try {
+    return JSON.parse(cleaned);
+  } catch (e) {
+    cleaned = cleaned.replace(/,\s*}/g, '}').replace(/,\s*]/g, ']');
+    // Try to truncate at last complete question
+    try {
+      return JSON.parse(cleaned);
+    } catch (e2) {
+      throw e2;
+    }
+  }
 }
 
-async function callModel(apiKey, prompt) {
-  const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
-      body: JSON.stringify({
-        contents: [{ role: "user", parts: [{ text: prompt }] }],
-        generationConfig: {
-          responseMimeType: "application/json",
-          temperature: 0.4,
-          maxOutputTokens: 16000,
+const TRANSIENT_STATUS = new Set([429, 500, 502, 503, 504]);
+const TRANSPORT_RETRIES = 5;
+
+/** بيعيد الطلب لو الخطأ مؤقت (ضغط/timeout) من غير ما يستهلك محاولات الجودة. */
+async function callModel(apiKey, prompt, model = MODEL) {
+  for (let transport = 1; ; transport++) {
+    let retryable = false;
+    let failure;
+    try {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+          body: JSON.stringify({
+            contents: [{ role: "user", parts: [{ text: prompt }] }],
+            generationConfig: {
+              responseMimeType: "application/json",
+              temperature: 0.1,
+              maxOutputTokens: 8192,
+            },
+          }),
+          signal: AbortSignal.timeout(180000),
         },
-      }),
-      signal: AbortSignal.timeout(180000),
-    },
-  );
-  if (!res.ok) throw new Error(`model request failed (${res.status})`);
-  const data = await res.json();
-  const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("");
-  return parseModelJson(text);
+      );
+      if (!res.ok) {
+        const txt = await res.text().catch(() => "");
+        const quota = res.status === 429 && /quota|RESOURCE_EXHAUSTED/i.test(txt);
+        retryable = TRANSIENT_STATUS.has(res.status) && !quota;
+        if (quota) {
+          failure = new Error(`quota exhausted for ${model}: check the Gemini plan and billing before re-running`);
+          failure.fatal = true;
+        }
+        failure = new Error(`model request failed (${res.status}) ${txt.slice(0, 120)}`);
+      } else {
+        const data = await res.json();
+        const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("");
+        return parseModelJson(text);
+      }
+    } catch (error) {
+      retryable = error?.name === "TimeoutError" || error?.name === "AbortError";
+      failure = error;
+    }
+    if (!retryable || transport >= TRANSPORT_RETRIES) throw failure;
+    await new Promise((r) => setTimeout(r, Math.min(60000, 5000 * 2 ** (transport - 1))));
+  }
 }
 
 function readBank(file) {
@@ -314,16 +424,29 @@ async function generateUnit(apiKey, language, unit) {
     try {
       parsed = await callModel(apiKey, buildPrompt(language, unit, feedback));
     } catch (error) {
-      feedback = [`the response was not valid JSON (${error instanceof Error ? error.message : "error"})`];
+      if (error?.fatal) throw error;
+      const msg = error instanceof Error ? error.message : "error";
+      feedback = [`the response was not valid JSON (${msg})`];
       console.warn(`  attempt ${attempt}: ${feedback[0]}`);
+      await new Promise((r) => setTimeout(r, Math.min(30000, 2000 * attempt)));
       continue;
     }
-    const problems = validate(parsed?.questions, unit);
+    let problems = validate(parsed?.questions, unit);
     if (problems.length === 0) {
-      return orderQuestions(parsed.questions, unit.id);
+      const ordered = orderQuestions(parsed.questions, unit.id);
+      const review = await reviewUnit(apiKey, language, unit, ordered);
+      if (review.problems.length === 0) {
+        return {
+          questions: ordered,
+          review: { model: REVIEW_MODEL, verdicts: review.verdicts },
+        };
+      }
+      problems = review.problems;
     }
     feedback = problems;
     console.warn(`  attempt ${attempt} rejected: ${problems.length} problem(s)`);
+    for (const p of problems.slice(0, 5)) console.warn(`    - ${p}`);
+    await new Promise((r) => setTimeout(r, 1000 * attempt));
   }
   return null;
 }
@@ -374,16 +497,23 @@ async function main() {
         }
 
         console.log(`generating ${unit.id} ...`);
-        const questions = await generateUnit(apiKey, language, unit);
-        if (!questions) {
+        const result = await generateUnit(apiKey, language, unit);
+        if (!result) {
           failed++;
           console.error(`FAILED ${unit.id} after ${MAX_ATTEMPTS} attempts`);
+          await new Promise((r) => setTimeout(r, 2000));
           continue;
         }
 
-        bank[unit.id] = { model: MODEL, generatedAt: new Date().toISOString(), questions };
+        bank[unit.id] = {
+          model: MODEL,
+          generatedAt: new Date().toISOString(),
+          questions: result.questions,
+          review: result.review,
+        };
         writeFileSync(file, JSON.stringify(bank, null, 2) + "\n", "utf8");
-        console.log(`saved ${unit.id} (${questions.length} questions)`);
+        console.log(`saved ${unit.id} (${result.questions.length} questions)`);
+        await new Promise((r) => setTimeout(r, 500));
       }
     }
   }
