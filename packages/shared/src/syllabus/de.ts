@@ -230,7 +230,7 @@ const DE_A1_UNITS: SyllabusUnit[] = [
       { term: "der Supermarkt", ar: "سوبر ماركت" },
       { term: "der Bahnhof", ar: "محطة قطار" },
       { term: "links", ar: "يسار" },
-      { term: "rechts", ar: "على اليمين" },
+      { term: "rechts", ar: "يمين" },
       { term: "geradeaus", ar: "كله قدام" },
       { term: "neben", ar: "جنب" },
       { term: "weit", ar: "بعيد" },
