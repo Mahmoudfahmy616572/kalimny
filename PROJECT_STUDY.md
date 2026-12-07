@@ -237,5 +237,5 @@ supabase/migrations/ SQL + دوال SECURITY DEFINER
 - الفحوصات: `check:exam-content` / `check:syllabus` / `check:unit-summaries` / typecheck / lint / test / build — كلها خضيت ✅
 - CI بعد commit `ccf9cb9`: **أخضر** ✅ (`47840250662`)
 - تعديلات إضافية: `d2fe77b` (typos fr/de + عنوان en-b1-u10) · `8c9f1ee` (جمل إسبانية smoking/start-over) · `6cad95a` (اتجاهات/جمل).
-- CI الأخير: ✅ `47844882418` (commit `6cad95a`).
+- CI الأخير: ✅ `47919713632` (commit `8036dc6`).
 - الـ working tree فيها ملف محلي غير مكوم (`packages/shared/src/syllabus/STUDY.md`) — مفيد للتدقيق السابق.
